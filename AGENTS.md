@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+
+- Keep the portfolio as a single static page in src/routes/index.tsx with hash navigation; the content is fixed and needs no database.
+- Store all uploaded media and the downloadable CV as Lovable Assets pointers; this keeps binary files out of the repository.
+- Use semantic oklch color tokens and shared portfolio styles in src/styles.css; this keeps the specified dark/green visual language consistent.
+- Preserve native links, download anchors, and details disclosure for navigation, CV access, and certificate lists; they remain usable without client JavaScript.

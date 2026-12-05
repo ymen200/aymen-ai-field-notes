@@ -81,14 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Aymen Ouerghi — AI Engineer" },
+      {
+        name: "description",
+        content:
+          "AI engineering student at ESPRIT. Open to PFE internships in AI agents and NLP, January or February 2027.",
+      },
+      { name: "author", content: "Aymen Ouerghi" },
+      { property: "og:title", content: "Aymen Ouerghi — AI Engineer" },
+      {
+        property: "og:description",
+        content:
+          "AI engineering student at ESPRIT. Open to PFE internships in AI agents and NLP, January or February 2027.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
