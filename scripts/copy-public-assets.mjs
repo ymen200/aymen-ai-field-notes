@@ -11,6 +11,7 @@ const assets = [
   ["finorix-report-routing.png", "images/finorix-report-routing.png"],
   ["Aymen_picture.png", "images/Aymen_picture.png"],
   ["aymen_portfolio_icon.png", "images/aymen_portfolio_icon.png"],
+  ["aymen-portfolio-icon.ico", "favicon.ico"],
 ];
 
 await mkdir(imagesDirectory, { recursive: true });
@@ -20,4 +21,4 @@ await Promise.all(
   ),
 );
 
-console.log(`Copied ${assets.length} portfolio images to public/images.`);
+console.log(`Copied ${assets.length} portfolio assets into public.`);
