@@ -1,15 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  Expand,
-  Image as ImageIcon,
-  Quote,
-  Search,
-  Workflow,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Expand, Quote, Search, Workflow, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import architecture from "@/assets/nudge-global-architecture.png.asset.json";
 import detailedFlow from "@/assets/nudge-detailed-flow.png.asset.json";
 
 const description =
@@ -122,19 +115,6 @@ function SectionTitle({ number, children }: { number: string; children: string }
     <div className="nudge-section-title">
       <span>{number}</span>
       <h2>{children}</h2>
-    </div>
-  );
-}
-
-function ScopePlaceholder() {
-  return (
-    <div className="nudge-scope-placeholder">
-      <ImageIcon size={34} strokeWidth={1.25} />
-      <span>Global architecture</span>
-      <div className="nudge-scope-labels">
-        <span>Sourcer</span>
-        <span>Global Orchestrator</span>
-      </div>
     </div>
   );
 }
@@ -274,7 +254,14 @@ function NudgeCaseStudy() {
                 onClick={() => setActiveFigure("scope")}
                 aria-label={`Zoom: ${scopeCaption}`}
               >
-                <ScopePlaceholder />
+                <img
+                  className="nudge-diagram-preview"
+                  src={architecture.url}
+                  alt="Global architecture of the AI Outbound platform: frontend, global orchestrator, qualifier engine, sourcer, outreach engine, data stores and external APIs"
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                />
                 <span className="nudge-zoom-hint">
                   <Expand size={14} /> Click to zoom
                 </span>
@@ -409,7 +396,13 @@ function NudgeCaseStudy() {
               height={1065}
             />
           ) : (
-            <ScopePlaceholder />
+            <img
+              className="nudge-lightbox-image"
+              src={architecture.url}
+              alt="Global architecture of the AI Outbound platform: frontend, global orchestrator, qualifier engine, sourcer, outreach engine, data stores and external APIs"
+              width={1536}
+              height={1024}
+            />
           )}
           {figure && <p>{figure.caption}</p>}
         </div>

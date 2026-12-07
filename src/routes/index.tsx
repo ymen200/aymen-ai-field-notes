@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -19,6 +19,7 @@ import {
   Check,
   Terminal,
   ArrowRight,
+  BookOpen,
 } from "lucide-react";
 import portrait from "@/assets/aymen-portrait.webp.asset.json";
 import cv from "@/assets/aymen-cv.pdf.asset.json";
@@ -47,6 +48,8 @@ export const Route = createFileRoute("/")({
   }),
 });
 
+const NUDGE_CASE_STUDY = "/nudge" as const;
+
 const projects = [
   {
     name: "Nudge / AI Outbound",
@@ -60,6 +63,7 @@ const projects = [
     nodes: ["Discover", "Enrich", "Orchestrate"],
     url: "https://github.com/ymen200/ai-outbound-nudge",
     result: "From discovery to agentic outreach",
+    caseStudy: NUDGE_CASE_STUDY,
   },
   {
     name: "AnesthesiaGuard",
@@ -73,6 +77,7 @@ const projects = [
     nodes: ["Audio / OCR", "Context", "Protocol RAG"],
     url: "https://github.com/ymen200/AnesthesiaGuard",
     result: "~13% WER on Tunisian dialect",
+    caseStudy: undefined,
   },
   {
     name: "EmbedAI",
@@ -86,6 +91,7 @@ const projects = [
     nodes: ["C code", "Bi-LSTM", "VS Code"],
     url: "https://github.com/ymen200/EmbedAI_STM32",
     result: "80% bug-detection accuracy",
+    caseStudy: undefined,
   },
 ];
 const skills = [
@@ -365,10 +371,33 @@ function Portfolio() {
                     View on GitHub
                     <ArrowUpRight size={16} />
                   </External>
+                  {project.caseStudy && (
+                    <Link to={project.caseStudy} className="project-link project-case-study">
+                      <BookOpen size={15} />
+                      Read the case study
+                      <ArrowRight size={16} />
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
           </div>
+          <Link to={NUDGE_CASE_STUDY} className="case-study-band">
+            <div className="case-study-copy">
+              <span className="eyebrow">
+                <BookOpen size={15} /> CASE STUDY
+              </span>
+              <h3>Inside Nudge: how the Sourcer finds and qualifies B2B leads</h3>
+              <p>
+                The problem, my scope, what I built, the detailed flow and the technical decisions
+                behind the Sourcer and the Global Orchestrator.
+              </p>
+              <span className="case-study-meta">AI Developer · Feb – Aug 2026 · Addvocate</span>
+            </div>
+            <span className="case-study-cta">
+              Read the case study <ArrowRight size={16} />
+            </span>
+          </Link>
         </section>
         <section id="experience" className="section container experience-section">
           <SectionHeading number="02" title="Built in the real world" subtitle="EXPERIENCE" />
