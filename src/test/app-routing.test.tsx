@@ -37,4 +37,9 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/mlops").at(-1)?.routeId).toBe("/mlops");
   });
+  it("matches the EmbedAI case study at /embedai", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/embedai").at(-1)?.routeId).toBe("/embedai");
+  });
 });

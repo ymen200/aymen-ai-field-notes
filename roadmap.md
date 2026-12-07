@@ -14,3 +14,4 @@
 - [x] Verify Finorix desktop/mobile layout, image lightbox, and both homepage links.
 - [x] Add /anesthesia (AnesthesiaGuard) with the supplied brief, README pipelines, and OCR ↔ RAG tables; link it from the homepage card.
 - [x] Add /mlops (churn prediction MLOps pipeline) from the supplied README and link it from a new homepage card.
+- [x] Add /embedai (EmbedAI with ACTIA) from the supplied portfolio sheet, without limitations and next steps; link it from the homepage card.

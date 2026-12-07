@@ -91,7 +91,7 @@ const projects = [
     nodes: ["C code", "Bi-LSTM", "VS Code"],
     url: "https://github.com/ymen200/EmbedAI_STM32",
     result: "80% bug-detection accuracy",
-    caseStudy: undefined,
+    caseStudy: "/embedai" as const,
   },
   {
     name: "Finorix",
