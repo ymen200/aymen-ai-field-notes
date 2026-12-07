@@ -1655,7 +1655,31 @@ h3 {
   }
 }
 
-/* Nudge case study */
+/* Shared portfolio case-study styles */
+.finorix-steps {
+  margin: 28px 0 0;
+  padding-left: 22px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.finorix-steps li {
+  padding-left: 8px;
+  margin-top: 12px;
+}
+.finorix-steps li::marker {
+  color: var(--primary-glow);
+  font-family: var(--font-mono);
+}
+.finorix-page .finorix-diagram-preview {
+  height: clamp(500px, 75vw, 900px);
+}
+.finorix-lightbox-image {
+  display: block;
+  width: min(100%, 487px);
+  height: auto;
+  margin: 0 auto;
+}
 .nudge-page {
   min-height: 100vh;
   background:

@@ -37,3 +37,4 @@ use the editor.
 - Store all uploaded media and the downloadable CV as Lovable Assets pointers; this keeps binary files out of the repository.
 - Use semantic oklch color tokens and shared portfolio styles in src/styles.css; this keeps the specified dark/green visual language consistent.
 - Preserve native links, download anchors, and details disclosure for navigation, CV access, and certificate lists; they remain usable without client JavaScript.
+- Fixed case studies live in their own route modules and reuse the shared case-study styles; this preserves the portfolio's visual language without adding data services.

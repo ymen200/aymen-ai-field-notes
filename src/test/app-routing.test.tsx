@@ -22,4 +22,9 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/nudge");
   });
+  it("matches the Finorix case study at /finorix", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/finorix").at(-1)?.routeId).toBe("/finorix");
+  });
 });

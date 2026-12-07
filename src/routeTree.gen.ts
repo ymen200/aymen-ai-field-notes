@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FinorixRouteImport } from './routes/finorix'
 import { Route as NudgeRouteImport } from './routes/nudge'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinorixRoute = FinorixRouteImport.update({
+  id: '/finorix',
+  path: '/finorix',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NudgeRoute = NudgeRouteImport.update({
@@ -25,27 +31,31 @@ const NudgeRoute = NudgeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/finorix': typeof FinorixRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/finorix': typeof FinorixRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/finorix': typeof FinorixRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/nudge'
+  fullPaths: '/' | '/finorix' | '/nudge'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nudge'
-  id: '__root__' | '/' | '/nudge'
+  to: '/' | '/finorix' | '/nudge'
+  id: '__root__' | '/' | '/finorix' | '/nudge'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FinorixRoute: typeof FinorixRoute
   NudgeRoute: typeof NudgeRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finorix': {
+      id: '/finorix'
+      path: '/finorix'
+      fullPath: '/finorix'
+      preLoaderRoute: typeof FinorixRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nudge': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FinorixRoute: FinorixRoute,
   NudgeRoute: NudgeRoute,
 }
 export const routeTree = rootRouteImport

@@ -93,6 +93,20 @@ const projects = [
     result: "80% bug-detection accuracy",
     caseStudy: undefined,
   },
+  {
+    name: "Finorix",
+    category: "SEMANTIC SEARCH",
+    org: "BH Leasing · Internship",
+    date: "Aug – Sep 2025",
+    icon: Code2,
+    problem: "Business teams needed leasing data stored in Oracle, but not everyone knows SQL.",
+    work: "An internal web chatbot. The system finds the closest of about 41 predefined SQL reports using semantic search, runs the query on Oracle, caches the result in Redis, and shows a table with charts in a Django interface.",
+    stack: ["Python", "Django", "MiniLM", "Oracle", "Redis"],
+    nodes: ["Question", "Best report", "Oracle / Redis"],
+    url: undefined,
+    result: "The question is never turned into SQL",
+    caseStudy: "/finorix" as const,
+  },
 ];
 const skills = [
   {
@@ -366,16 +380,16 @@ function Portfolio() {
                       <span key={s}>{s}</span>
                     ))}
                   </div>
-                  <External href={project.url} className="project-link">
+                  {project.url && <External href={project.url} className="project-link">
                     <Github size={15} />
                     View on GitHub
                     <ArrowUpRight size={16} />
-                  </External>
+                  </External>}
                   {project.caseStudy && (
                     <Link to={project.caseStudy} className="project-link project-case-study">
                       <BookOpen size={15} />
-                      Read the case study
-                      <ArrowRight size={16} />
+                      {project.caseStudy === "/finorix" ? "View the case study →" : "Read the case study"}
+                      {project.caseStudy !== "/finorix" && <ArrowRight size={16} />}
                     </Link>
                   )}
                 </div>
@@ -435,6 +449,7 @@ function Portfolio() {
                   Active Directory authentication.
                 </p>
                 <div className="experience-tech">Python · Django · MiniLM · Oracle · Redis</div>
+                <Link to="/finorix" className="project-link project-case-study">View the case study →</Link>
               </div>
               <Code2 className="experience-icon" size={22} />
             </article>
