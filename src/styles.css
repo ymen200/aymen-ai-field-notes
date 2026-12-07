@@ -2321,3 +2321,6 @@ h3 {
 .case-relation-grid ul {
   list-style: disc;
 }
+.case-repo-link {
+  margin-top: 22px;
+}

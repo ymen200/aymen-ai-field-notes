@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, AudioLines, BookOpen, Camera, Expand, Server, X } from "lucide-react";
+import { ArrowLeft, AudioLines, BookOpen, Camera, Expand, Github, Server, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const title = "AnesthesiaGuard, AI for pre-anesthesia consultations";
@@ -627,6 +627,15 @@ function AnesthesiaCaseStudy() {
               model, the GPU, the training and the inference.
             </p>
             <FlowFigure flow={tnasrFlow} onZoom={setActiveFlowId} />
+            <a
+              href="https://github.com/ymen200/tunisian-asr"
+              target="_blank"
+              rel="noreferrer"
+              className="button button-secondary case-repo-link"
+            >
+              <Github size={16} />
+              View the TnASR notebook on GitHub
+            </a>
           </section>
 
           <section id="medication-ocr" className="nudge-section nudge-reveal">
