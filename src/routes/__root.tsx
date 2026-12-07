@@ -77,6 +77,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // The site language is a URL param kept across every navigation; English is the default.
   validateSearch: (search: Record<string, unknown>): { lang?: "en" | "fr" } =>
     search["lang"] === "fr" ? { lang: "fr" } : {},
   search: {
@@ -107,9 +108,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico?v=2", type: "image/x-icon" },
-      { rel: "shortcut icon", href: "/favicon.ico?v=2", type: "image/x-icon" },
-      { rel: "apple-touch-icon", href: "/images/aymen_portfolio_icon.png", type: "image/png" },
+      { rel: "icon", href: "/images/aymen_portfolio_icon.png?v=4", type: "image/png" },
+      { rel: "shortcut icon", href: "/images/aymen_portfolio_icon.png?v=4", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/images/aymen_portfolio_icon.png?v=4", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
