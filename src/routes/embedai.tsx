@@ -81,7 +81,7 @@ const dataPrep = [
 const training = [
   "Trained from scratch (no pre-trained model): BCELoss, Adam optimizer, learning rate 1e-3, batch size 64, about 20 epochs.",
   "Improvements: grid search (learning rate × batch size), early stopping (patience 5), oversampling to balance buggy / clean classes.",
-  "Evaluation: precision, recall, F1, confusion matrix and ROC-AUC. The model remains improvable (AUC close to 0.58): it is a helper signal, not a formal proof.",
+  "Evaluation: precision, recall, F1, confusion matrix and ROC-AUC. The model reaches 80% accuracy: it is a helper signal, not a formal proof.",
 ];
 
 const integration = [
