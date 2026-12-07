@@ -7,3 +7,5 @@
 - [x] Add the global architecture diagram to the case study's "My scope" section.
 - [x] Link the case study from the portfolio home page.
 - [x] Verify desktop/mobile rendering of the diagram and the new links.
+- [x] Expand the Sourcer overview using the supplied features document.
+- [x] Check the expanded Sourcer section and disclosures on desktop and mobile.

@@ -110,6 +110,69 @@ const flowCaption =
 
 type FigureId = "scope" | "flow";
 
+// Selected verbatim excerpts from Inject & Collect - Project Features Overview.
+const sourcerFeatures = [
+  { title: "Intelligent Company Discovery", items: [
+    "Searches and identifies companies via Apollo.io API",
+    "Filters by industry, location, and size criteria",
+    "Retrieves initial company profiles with basic metadata",
+  ] },
+  { title: "Website Data Extraction & Analysis", items: [
+    "Autonomous web scraping using Playwright",
+    "Smart lazy-loading and dynamic content handling",
+    "HTML to pseudo-Markdown conversion for better AI comprehension",
+  ] },
+  { title: "Advanced Technical Fingerprinting", items: [
+    "Detects HTTP headers and server information",
+    "Identifies external scripts and CDN sources",
+    "Analyzes CSS patterns and JavaScript global objects",
+    "Maintains signature database for 17+ popular tools and services",
+  ] },
+  { title: "AI-Powered Data Extraction & Enrichment", items: [
+    "Uses Google Gemini models (pro and lite tiers with fallback)",
+    "Automatically handles retries and model unavailability",
+    "Returns confidence-scored JSON for every extracted field",
+  ] },
+  { title: "Financial Data Intelligence", items: [
+    "Automated PDF detection and download from company websites",
+    "Vision AI for decoding complex financial tables",
+    "Extracts: annual revenue, fiscal year end, funding information",
+    "Handles multiple currencies and regional subsidiaries",
+  ] },
+  { title: "Data Quality & Explainability (XAI)", items: [
+    "Assigns confidence scores (0.0-1.0) to every data point (LLM judgment, not a fixed formula)",
+    "Tracks evidence sources with exact citations",
+    "Generates Data Quality Score (DQS) after merge:",
+    "final = completeness×0.5 + synergy×0.3 + ai_score×0.2",
+  ] },
+  { title: "Data Merging & Conflict Resolution", items: [
+    "Threshold-based field replacement (AI only replaces if confidence ≥ 0.8)",
+    "Consolidates lists (technologies, funding events, subsidiaries) via union",
+    "Preserves exclusive attributes from both sources",
+    "Recalculates DQS after merging for final profile quality",
+  ] },
+  { title: "Persona Discovery & Enrichment", items: [
+    "Automated extraction of decision-makers and key personnel from company websites",
+    "LinkedIn profile detection and recovery",
+    "Hunter.io - Email finder and position verification",
+    "Snov.io - Email discovery fallback",
+    "Serper - Web search for additional personas",
+  ] },
+  { title: "Persistent Storage & Querying", items: [
+    "Neo4j graph database integration",
+    "Stores company profiles with all relationships",
+    "Enables complex queries: revenue range, technology stack, location, etc.",
+    "Supports time-series tracking of company data changes",
+    "Linkage between companies and discovered personas",
+  ] },
+  { title: "Comparison & Analysis Reports", items: [
+    "Generates side-by-side competitor comparisons",
+    "Produces full company reports with all enriched data",
+    "Quality metrics and data provenance documentation",
+    "Exportable JSON and structured output formats",
+  ] },
+];
+
 function SectionTitle({ number, children }: { number: string; children: string }) {
   return (
     <div className="nudge-section-title">
@@ -289,6 +352,68 @@ function NudgeCaseStudy() {
                   and retries, and an API consumed by the frontend.
                 </p>
               </article>
+            </div>
+            <div className="nudge-sourcer-overview">
+              <span className="eyebrow">SOURCER · INJECT &amp; COLLECT</span>
+              <h3>Core Features</h3>
+              <p>
+                An intelligent company data collection and enrichment system that automatically
+                discovers, analyzes, and stores detailed organizational information from multiple
+                sources into a unified Neo4j database.
+              </p>
+              <div className="nudge-sourcer-grid">
+                {sourcerFeatures.map((feature, index) => (
+                  <article className="nudge-sourcer-card" key={feature.title}>
+                    <span className="nudge-decision-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h4>{feature.title}</h4>
+                    <ul>
+                      {feature.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+              <details className="nudge-sourcer-details">
+                <summary>SmartScraperAI — extraction engine &amp; quality metrics</summary>
+                <div>
+                  <p>
+                    The <code>smart_scraper_ai.py</code> module is the intelligent data extraction
+                    engine of the system. It orchestrates AI-powered analysis of website content
+                    and financial data to extract structured company information with confidence scoring.
+                  </p>
+                  <h4>Dynamic Page Navigation</h4>
+                  <ul>
+                    <li>Smart Scrolling: Auto-scroll with lazy-loading detection</li>
+                    <li>Missing Field Targeting: AI-driven link selection to find incomplete data</li>
+                    <li>Recursive Navigation: Follows internal links to gather more information</li>
+                    <li>Seen URL Tracking: Prevents duplicate processing</li>
+                  </ul>
+                  <h4>XAI (Explainable AI) Metrics Injection</h4>
+                  <p>
+                    Per-field <code>confidence</code>: Assigned by Gemini in [0.0, 1.0] based on
+                    extraction certainty (prompt rule; not a closed-form equation).
+                  </p>
+                  <ul>
+                    <li>Faithfulness Score: <code>1</code> if <code>source</code> is found in raw scraped text, else <code>0</code></li>
+                    <li>Calibration Error: <code>abs(confidence − SequenceMatcher(value, source).ratio())</code></li>
+                    <li>Evidence Density: <code>len(value) / len(source)</code></li>
+                  </ul>
+                  <h4>Final data_quality_score (in main_discovery.py after Apollo+AI merge)</h4>
+                  <pre>{`completeness = filled(name, domain, industry, country, technologies, linkedin_url) / 6
+synergy      = 1.0 if Apollo+AI else 0.5 if one source else 0.0
+final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
+                  <h4>Confidence-Scored Output</h4>
+                  <p>Every extracted field includes:</p>
+                  <pre>{`{
+  "field_name": {
+    "value": "extracted_data",
+    "confidence": 0.85,
+    "source": "exact_citation_from_text"
+  }
+}`}</pre>
+                </div>
+              </details>
             </div>
           </section>
 
