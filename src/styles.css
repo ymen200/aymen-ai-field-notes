@@ -1578,3 +1578,459 @@ h3 {
     transition: none !important;
   }
 }
+
+/* Nudge case study */
+.nudge-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 75% 4%,
+      color-mix(in oklch, var(--primary) 8%, transparent),
+      transparent 32%
+    ),
+    var(--background);
+}
+.nudge-topbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.nudge-header {
+  padding-top: 68px;
+  padding-bottom: 72px;
+}
+.nudge-header > .eyebrow {
+  color: var(--primary-glow);
+}
+.nudge-page h1 {
+  max-width: 900px;
+  margin-top: 20px;
+  font-size: clamp(42px, 5.2vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+.nudge-role {
+  margin: 27px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.nudge-period {
+  margin: 9px 0 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.8;
+}
+.nudge-header .tags {
+  margin-top: 28px;
+}
+.nudge-layout {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 51px;
+  align-items: start;
+}
+.nudge-side-nav {
+  position: sticky;
+  top: 35px;
+  padding-bottom: 30px;
+}
+.nudge-side-nav > .eyebrow {
+  margin-bottom: 15px;
+  color: var(--primary-glow);
+}
+.nudge-side-nav nav {
+  display: grid;
+}
+.nudge-side-nav a {
+  border-left: 1px solid var(--border);
+  padding: 9px 0 9px 15px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.nudge-side-nav a:hover,
+.nudge-side-nav a[aria-current="location"] {
+  color: var(--primary-glow);
+  border-left-color: var(--primary-glow);
+}
+.nudge-section {
+  padding-bottom: 65px;
+  margin-bottom: 65px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 35px;
+}
+.nudge-section-title > span {
+  color: var(--primary-glow);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.nudge-section-title h2 {
+  margin-top: 9px;
+}
+.nudge-problem {
+  max-width: 790px;
+  margin: 25px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+.nudge-figure {
+  margin: 28px 0 0;
+}
+.nudge-figure-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: left;
+  transition:
+    border-color 180ms,
+    transform 180ms;
+}
+.nudge-figure-button:hover {
+  border-color: var(--primary-glow);
+  transform: translateY(-2px);
+}
+.nudge-figure-button:focus-visible,
+.nudge-lightbox button:focus-visible {
+  outline: 2px solid var(--primary-glow);
+  outline-offset: 4px;
+}
+.nudge-diagram-preview {
+  display: block;
+  width: 100%;
+  height: clamp(310px, 46vw, 520px);
+  object-fit: contain;
+  background: var(--foreground);
+}
+.nudge-zoom-hint {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--background) 92%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  backdrop-filter: blur(8px);
+}
+.nudge-zoom-hint svg {
+  color: var(--primary-glow);
+}
+.nudge-figure figcaption {
+  margin-top: 15px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.85;
+}
+.nudge-scope-placeholder {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 45px 24px;
+  background:
+    linear-gradient(
+      color-mix(in oklch, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    var(--card);
+  background-size: 32px 32px;
+  color: var(--primary-glow);
+  text-align: center;
+}
+.nudge-scope-placeholder > span {
+  color: var(--foreground);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.nudge-scope-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.nudge-scope-labels > span {
+  padding: 7px 10px;
+  border: 1px solid color-mix(in oklch, var(--primary) 50%, var(--border));
+  border-radius: 4px;
+  background: var(--primary-soft);
+  color: var(--primary-glow);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.nudge-built-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 28px;
+}
+.nudge-built-card {
+  min-height: 230px;
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--card), var(--primary-soft));
+}
+.nudge-built-card > svg {
+  color: var(--primary-glow);
+}
+.nudge-built-card h3 {
+  margin: 25px 0 13px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+.nudge-built-card p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.nudge-decisions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.nudge-decision-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  transition: border-color 180ms;
+}
+.nudge-decision-card:hover {
+  border-color: color-mix(in oklch, var(--primary-glow) 55%, var(--border));
+}
+.nudge-decision-number {
+  color: var(--primary-glow);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.nudge-decision-card > div:last-child {
+  margin-top: auto;
+}
+.nudge-decision-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--primary-glow);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.nudge-decision-card p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.nudge-decision-card > div:first-of-type p {
+  color: var(--foreground);
+  font-size: 12px;
+}
+.nudge-quote {
+  position: relative;
+  margin: 28px 0 0;
+  padding: 35px 37px;
+  border: 1px solid color-mix(in oklch, var(--primary) 55%, var(--border));
+  border-left: 3px solid var(--primary-glow);
+  border-radius: 8px;
+  background: linear-gradient(115deg, var(--primary-soft), var(--card));
+}
+.nudge-quote svg {
+  color: var(--primary-glow);
+  margin-bottom: 15px;
+}
+.nudge-quote p {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.7px;
+}
+.nudge-stack {
+  gap: 9px;
+  margin-top: 28px;
+}
+.nudge-stack > span {
+  padding: 8px 11px;
+  color: var(--foreground);
+  font-size: 10px;
+}
+.nudge-bottom {
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+  padding-bottom: 80px;
+}
+.nudge-reveal-ready .nudge-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+.nudge-reveal-ready .nudge-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nudge-lightbox {
+  width: min(1400px, calc(100% - 40px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--foreground);
+}
+.nudge-lightbox::backdrop {
+  background: color-mix(in oklch, var(--background) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.nudge-lightbox-content {
+  position: relative;
+  padding: 62px 22px 24px;
+}
+.nudge-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+.nudge-lightbox-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 180px);
+  object-fit: contain;
+  background: var(--foreground);
+}
+.nudge-lightbox .nudge-scope-placeholder {
+  min-height: min(620px, 65dvh);
+}
+.nudge-lightbox-content > p {
+  max-width: 1000px;
+  margin: 18px auto 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.8;
+}
+@media (max-width: 1100px) {
+  .nudge-layout {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 35px;
+  }
+  .nudge-decisions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .nudge-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nudge-side-nav {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .nudge-topbar {
+    min-height: 67px;
+  }
+  .nudge-topbar .wordmark-suffix {
+    display: none;
+  }
+  .nudge-topbar .button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+  .nudge-header {
+    padding-top: 44px;
+    padding-bottom: 51px;
+  }
+  .nudge-page h1 {
+    margin-top: 16px;
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+  .nudge-role {
+    margin-top: 22px;
+    font-size: 14px;
+  }
+  .nudge-period {
+    font-size: 9px;
+  }
+  .nudge-section {
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    scroll-margin-top: 20px;
+  }
+  .nudge-problem {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .nudge-built-grid,
+  .nudge-decisions-grid {
+    grid-template-columns: 1fr;
+  }
+  .nudge-built-card {
+    min-height: 0;
+    padding: 24px;
+  }
+  .nudge-decision-card {
+    padding: 23px;
+  }
+  .nudge-decision-card p {
+    font-size: 12px;
+  }
+  .nudge-diagram-preview {
+    height: 300px;
+  }
+  .nudge-scope-placeholder {
+    min-height: 285px;
+  }
+  .nudge-quote {
+    padding: 28px 24px;
+  }
+  .nudge-quote p {
+    font-size: 21px;
+  }
+  .nudge-lightbox {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .nudge-lightbox-content {
+    padding: 60px 10px 18px;
+  }
+  .nudge-bottom {
+    padding-bottom: 55px;
+  }
+}
