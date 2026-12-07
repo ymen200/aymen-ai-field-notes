@@ -9,6 +9,7 @@ const assets = [
   ["diagramme_de_sequence.png", "diagramme_de_sequence.png"],
   ["finorix-report-routing.png", "finorix-report-routing.png"],
   ["Aymen_picture.png", "Aymen_picture.png"],
+  ["aymen_portfolio_icon.png", "aymen_portfolio_icon.png"],
 ];
 
 await mkdir(imagesDirectory, { recursive: true });

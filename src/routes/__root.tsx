@@ -77,16 +77,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  // The site language is a URL param kept across every navigation; English is the default.
   validateSearch: (search: Record<string, unknown>): { lang?: "en" | "fr" } =>
     search["lang"] === "fr" ? { lang: "fr" } : {},
   search: {
     middlewares: [stripSearchParams({ lang: "en" }), retainSearchParams(["lang"])],
   },
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -111,7 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico?v=2", type: "image/x-icon" },
+      { rel: "shortcut icon", href: "/favicon.ico?v=2", type: "image/x-icon" },
+      { rel: "apple-touch-icon", href: "/images/aymen_portfolio_icon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
