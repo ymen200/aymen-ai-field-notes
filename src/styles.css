@@ -2324,3 +2324,20 @@ h3 {
 .case-repo-link {
   margin-top: 22px;
 }
+
+/* MLOps case study */
+.finorix-steps.case-bullets {
+  list-style: disc;
+}
+.mlops-page .nudge-built-grid {
+  margin-top: 24px;
+}
+.mlops-page .nudge-built-card {
+  min-height: 0;
+}
+.mlops-page .case-subtitle + .tags {
+  margin-top: 16px;
+}
+.case-stack-tags {
+  margin-top: 24px;
+}

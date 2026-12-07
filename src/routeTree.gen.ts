@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnesthesiaRouteImport } from './routes/anesthesia'
 import { Route as FinorixRouteImport } from './routes/finorix'
+import { Route as MlopsRouteImport } from './routes/mlops'
 import { Route as NudgeRouteImport } from './routes/nudge'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const FinorixRoute = FinorixRouteImport.update({
   path: '/finorix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MlopsRoute = MlopsRouteImport.update({
+  id: '/mlops',
+  path: '/mlops',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NudgeRoute = NudgeRouteImport.update({
   id: '/nudge',
   path: '/nudge',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/anesthesia': typeof AnesthesiaRoute
   '/finorix': typeof FinorixRoute
+  '/mlops': typeof MlopsRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anesthesia': typeof AnesthesiaRoute
   '/finorix': typeof FinorixRoute
+  '/mlops': typeof MlopsRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/anesthesia': typeof AnesthesiaRoute
   '/finorix': typeof FinorixRoute
+  '/mlops': typeof MlopsRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/anesthesia' | '/finorix' | '/nudge'
+  fullPaths: '/' | '/anesthesia' | '/finorix' | '/mlops' | '/nudge'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/anesthesia' | '/finorix' | '/nudge'
-  id: '__root__' | '/' | '/anesthesia' | '/finorix' | '/nudge'
+  to: '/' | '/anesthesia' | '/finorix' | '/mlops' | '/nudge'
+  id: '__root__' | '/' | '/anesthesia' | '/finorix' | '/mlops' | '/nudge'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnesthesiaRoute: typeof AnesthesiaRoute
   FinorixRoute: typeof FinorixRoute
+  MlopsRoute: typeof MlopsRoute
   NudgeRoute: typeof NudgeRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinorixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mlops': {
+      id: '/mlops'
+      path: '/mlops'
+      fullPath: '/mlops'
+      preLoaderRoute: typeof MlopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nudge': {
       id: '/nudge'
       path: '/nudge'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnesthesiaRoute: AnesthesiaRoute,
   FinorixRoute: FinorixRoute,
+  MlopsRoute: MlopsRoute,
   NudgeRoute: NudgeRoute,
 }
 export const routeTree = rootRouteImport

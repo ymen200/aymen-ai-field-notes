@@ -107,6 +107,20 @@ const projects = [
     result: "The question is never turned into SQL",
     caseStudy: "/finorix" as const,
   },
+  {
+    name: "Churn Prediction / MLOps",
+    category: "MLOPS",
+    org: "ESPRIT · MLOps",
+    date: "Oct – Nov 2026 · Academic",
+    icon: Terminal,
+    problem: "Taking a churn model beyond a notebook, across the full ML lifecycle.",
+    work: "End-to-end MLOps system for bank customer churn: Random Forest on 10k customers, FastAPI serving, Prefect orchestration, MLflow tracking, Docker deployment, ELK monitoring, plus pytest / Flake8 / Bandit quality gates.",
+    stack: ["scikit-learn", "FastAPI", "Prefect", "MLflow", "Docker"],
+    nodes: ["Train", "Serve", "Monitor"],
+    url: "https://github.com/ymen200/MLops-churn-prediction",
+    result: "Train → serve → orchestrate → track → monitor",
+    caseStudy: "/mlops" as const,
+  },
 ];
 const skills = [
   {

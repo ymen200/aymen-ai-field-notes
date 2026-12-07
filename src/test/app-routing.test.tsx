@@ -32,4 +32,9 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/anesthesia").at(-1)?.routeId).toBe("/anesthesia");
   });
+  it("matches the MLOps case study at /mlops", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/mlops").at(-1)?.routeId).toBe("/mlops");
+  });
 });
