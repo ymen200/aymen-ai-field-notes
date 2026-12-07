@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { useT } from "@/i18n";
+import { fr } from "@/i18n/fr/anesthesia";
 import { ArrowLeft, AudioLines, BookOpen, Camera, Expand, Github, Server, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -437,38 +440,39 @@ export const Route = createFileRoute("/anesthesia")({
 });
 
 function SectionTitle({ number, children }: { number: string; children: string }) {
+  const t = useT(fr);
   return (
     <div className="nudge-section-title">
-      <span>{number}</span>
+      <span>{t(number)}</span>
       <h2>{children}</h2>
     </div>
   );
 }
 
 function FlowFigure({ flow, onZoom }: { flow: Flow; onZoom: (id: string) => void }) {
+  const t = useT(fr);
   return (
     <figure className="nudge-figure case-flow">
       <div className="case-flow-frame">
         <div className="case-flow-bar">
-          <span>{flow.title}</span>
-          <button type="button" onClick={() => onZoom(flow.id)} aria-label={`Zoom: ${flow.title}`}>
-            <Expand size={13} />
-            Click to zoom
-          </button>
+          <span>{t(flow.title)}</span>
+          <button type="button" onClick={() => onZoom(flow.id)} aria-label={`${t("Zoom")}: ${t(flow.title)}`}>
+            <Expand size={13} />{t("Click to zoom")}</button>
         </div>
-        <pre tabIndex={0}>{flow.diagram}</pre>
+        <pre tabIndex={0}>{t(flow.diagram)}</pre>
       </div>
-      {flow.caption && <figcaption>{flow.caption}</figcaption>}
+      {flow.caption && <figcaption>{t(flow.caption)}</figcaption>}
     </figure>
   );
 }
 
 function LabeledSteps({ steps }: { steps: [string, string][] }) {
+  const t = useT(fr);
   return (
     <ol className="finorix-steps">
       {steps.map(([label, text]) => (
         <li key={label}>
-          <strong>{label}</strong> {text}
+          <strong>{t(label)}</strong> {t(text)}
         </li>
       ))}
     </ol>
@@ -476,6 +480,7 @@ function LabeledSteps({ steps }: { steps: [string, string][] }) {
 }
 
 function AnesthesiaCaseStudy() {
+  const t = useT(fr);
   const [activeSection, setActiveSection] = useState("the-problem");
   const [activeFlowId, setActiveFlowId] = useState<string | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -549,83 +554,70 @@ function AnesthesiaCaseStudy() {
   return (
     <div className="nudge-page anesthesia-page" ref={pageRef}>
       <div className="nudge-topbar container">
-        <Link to="/" className="wordmark" aria-label="Aymen Ouerghi portfolio">
-          aymen<span>.</span>
-          <span className="wordmark-suffix"> / portfolio</span>
+        <Link to="/" className="wordmark" aria-label={t("Aymen Ouerghi portfolio")}>{t("aymen")}<span>.</span>
+          <span className="wordmark-suffix">{" "}{t("/ portfolio")}</span>
         </Link>
+        <LanguageSwitch />
         <Link to="/" className="button button-secondary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <header className="nudge-header container">
-        <span className="eyebrow">CASE STUDY</span>
-        <h1>{title}</h1>
-        <p className="nudge-role">
-          Academic project, partnership between ESPRIT and the Ministry of Public Health, Tunisia
-        </p>
-        <p className="nudge-period">September 2025 – January 2026</p>
-        <div className="tags" aria-label="Project stack">
+        <span className="eyebrow">{t("CASE STUDY")}</span>
+        <h1>{t(title)}</h1>
+        <p className="nudge-role">{t("Academic project, partnership between ESPRIT and the Ministry of Public Health, Tunisia")}</p>
+        <p className="nudge-period">{t("September 2025 – January 2026")}</p>
+        <div className="tags" aria-label={t("Project stack")}>
           {headerBadges.map((item) => (
-            <span key={item}>{item}</span>
+            <span key={item}>{t(item)}</span>
           ))}
         </div>
       </header>
       <div className="nudge-layout container">
         <aside className="nudge-side-nav">
-          <span className="eyebrow">ON THIS PAGE</span>
-          <nav aria-label="Case study sections">
+          <span className="eyebrow">{t("ON THIS PAGE")}</span>
+          <nav aria-label={t("Case study sections")}>
             {sections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
                 aria-current={activeSection === section.id ? "location" : undefined}
               >
-                {section.label}
+                {t(section.label)}
               </a>
             ))}
           </nav>
         </aside>
         <main>
           <section id="the-problem" className="nudge-section nudge-reveal">
-            <SectionTitle number="01">The problem</SectionTitle>
-            <p className="nudge-problem">{problem}</p>
+            <SectionTitle number="01">{t("The problem")}</SectionTitle>
+            <p className="nudge-problem">{t(problem)}</p>
           </section>
 
           <section id="what-i-built" className="nudge-section nudge-reveal">
-            <SectionTitle number="02">What I built</SectionTitle>
+            <SectionTitle number="02">{t("What I built")}</SectionTitle>
             <div className="nudge-built-grid">
               {built.map((block) => (
                 <article className="nudge-built-card" key={block.title}>
                   <block.icon size={22} />
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
+                  <h3>{t(block.title)}</h3>
+                  <p>{t(block.text)}</p>
                 </article>
               ))}
             </div>
           </section>
 
           <section id="how-it-works" className="nudge-section nudge-reveal">
-            <SectionTitle number="03">How it works</SectionTitle>
+            <SectionTitle number="03">{t("How it works")}</SectionTitle>
             <FlowFigure flow={speechFlow} onZoom={setActiveFlowId} />
             <FlowFigure flow={ocrRagFlow} onZoom={setActiveFlowId} />
           </section>
 
           <section id="speech-recognition" className="nudge-section nudge-reveal">
-            <SectionTitle number="04">Tunisian speech recognition in detail</SectionTitle>
-            <p className="nudge-problem">
-              The model was developed in a notebook on Google Colab. Its goal: adapt
-              openai/whisper-small to the TunSwitchTO corpus so it transcribes Tunisian audio
-              better.
-            </p>
-            <h3 className="case-subtitle">Steps</h3>
+            <SectionTitle number="04">{t("Tunisian speech recognition in detail")}</SectionTitle>
+            <p className="nudge-problem">{t("The model was developed in a notebook on Google Colab. Its goal: adapt openai/whisper-small to the TunSwitchTO corpus so it transcribes Tunisian audio better.")}</p>
+            <h3 className="case-subtitle">{t("Steps")}</h3>
             <LabeledSteps steps={speechSteps} />
-            <p className="nudge-problem">
-              Libraries and their role: Pandas loads and cleans the CSV data and converts it to a
-              Hugging Face dataset; NumPy handles statistics and the audio segmentation used for
-              occlusion; Torchaudio loads the audio and resamples it to 16 kHz; PyTorch runs the
-              model, the GPU, the training and the inference.
-            </p>
+            <p className="nudge-problem">{t("Libraries and their role: Pandas loads and cleans the CSV data and converts it to a Hugging Face dataset; NumPy handles statistics and the audio segmentation used for occlusion; Torchaudio loads the audio and resamples it to 16 kHz; PyTorch runs the model, the GPU, the training and the inference.")}</p>
             <FlowFigure flow={tnasrFlow} onZoom={setActiveFlowId} />
             <a
               href="https://github.com/ymen200/tunisian-asr"
@@ -633,150 +625,109 @@ function AnesthesiaCaseStudy() {
               rel="noreferrer"
               className="button button-secondary case-repo-link"
             >
-              <Github size={16} />
-              View the TnASR notebook on GitHub
-            </a>
+              <Github size={16} />{t("View the TnASR notebook on GitHub")}</a>
           </section>
 
           <section id="medication-ocr" className="nudge-section nudge-reveal">
-            <SectionTitle number="05">Medication OCR in detail</SectionTitle>
-            <p className="nudge-problem">
-              The OCR answers one question: which medication is on the box? It does not read the
-              medical protocol.
-            </p>
-            <h3 className="case-subtitle">Steps</h3>
+            <SectionTitle number="05">{t("Medication OCR in detail")}</SectionTitle>
+            <p className="nudge-problem">{t("The OCR answers one question: which medication is on the box? It does not read the medical protocol.")}</p>
+            <h3 className="case-subtitle">{t("Steps")}</h3>
             <LabeledSteps steps={ocrSteps} />
-            <p className="nudge-problem">
-              Pandas looks up the category in the medication list, NumPy turns the image bytes into
-              an array, and the OCR runs on the GPU when one is available.
-            </p>
+            <p className="nudge-problem">{t("Pandas looks up the category in the medication list, NumPy turns the image bytes into an array, and the OCR runs on the GPU when one is available.")}</p>
             <FlowFigure flow={ocrFlow} onZoom={setActiveFlowId} />
           </section>
 
           <section id="protocol-rag" className="nudge-section nudge-reveal">
-            <SectionTitle number="06">Protocol RAG in detail</SectionTitle>
-            <p className="nudge-problem">
-              The RAG answers a different question: what should be done with this medication before
-              the operation? The answer is not on the photo, so it comes from a protocol database.
-              Without retrieval, the LLM would have to recall or invent the protocol, which is a
-              hallucination risk. With retrieval, it answers from a real document.
-            </p>
-            <h3 className="case-subtitle">Startup (indexing)</h3>
+            <SectionTitle number="06">{t("Protocol RAG in detail")}</SectionTitle>
+            <p className="nudge-problem">{t("The RAG answers a different question: what should be done with this medication before the operation? The answer is not on the photo, so it comes from a protocol database. Without retrieval, the LLM would have to recall or invent the protocol, which is a hallucination risk. With retrieval, it answers from a real document.")}</p>
+            <h3 className="case-subtitle">{t("Startup (indexing)")}</h3>
             <ol className="finorix-steps">
               {ragIndexSteps.map((step) => (
-                <li key={step}>{step}</li>
+                <li key={step}>{t(step)}</li>
               ))}
             </ol>
             <FlowFigure flow={ragIndexFlow} onZoom={setActiveFlowId} />
-            <h3 className="case-subtitle">For each question, two retrieval strategies</h3>
+            <h3 className="case-subtitle">{t("For each question, two retrieval strategies")}</h3>
             <LabeledSteps steps={ragQuerySteps} />
-            <p className="nudge-problem">
-              Generation: Mistral 7B, served locally, receives a strict prompt: answer in French and
-              say clearly STOP or KEEP. If the answer says STOP, it is flagged as high risk;
-              otherwise low risk.
-            </p>
+            <p className="nudge-problem">{t("Generation: Mistral 7B, served locally, receives a strict prompt: answer in French and say clearly STOP or KEEP. If the answer says STOP, it is flagged as high risk; otherwise low risk.")}</p>
             <FlowFigure flow={ragQueryFlow} onZoom={setActiveFlowId} />
-            <p className="nudge-problem">
-              How OCR and RAG connect: after the OCR returns a name and a category, the front-end
-              builds the RAG question automatically ("What is the instruction for this medication
-              before the operation?"). The user types nothing. A separate chatbot calls the RAG
-              directly with a free-text question, without any photo.
-            </p>
+            <p className="nudge-problem">{t("How OCR and RAG connect: after the OCR returns a name and a category, the front-end builds the RAG question automatically (\"What is the instruction for this medication before the operation?\"). The user types nothing. A separate chatbot calls the RAG directly with a free-text question, without any photo.")}</p>
 
-            <h3 className="case-subtitle">OCR ↔ RAG relationship</h3>
+            <h3 className="case-subtitle">{t("OCR ↔ RAG relationship")}</h3>
             <div className="nudge-built-grid case-relation-grid">
               <article className="nudge-built-card">
-                <span className="nudge-decision-label">Case 1 · linked to the OCR (scanner)</span>
-                <p>In MedicationScanner, OCR and RAG are chained:</p>
+                <span className="nudge-decision-label">{t("Case 1 · linked to the OCR (scanner)")}</span>
+                <p>{t("In MedicationScanner, OCR and RAG are chained:")}</p>
                 <ol>
-                  <li>OCR → BISOPROLOL / Beta-bloquants</li>
-                  <li>the front-end builds the RAG question with this result</li>
-                  <li>the RAG answers this question</li>
+                  <li>{t("OCR → BISOPROLOL / Beta-bloquants")}</li>
+                  <li>{t("the front-end builds the RAG question with this result")}</li>
+                  <li>{t("the RAG answers this question")}</li>
                 </ol>
-                <p>So here: the OCR prepares the question, the RAG answers.</p>
+                <p>{t("So here: the OCR prepares the question, the RAG answers.")}</p>
               </article>
               <article className="nudge-built-card">
-                <span className="nudge-decision-label">
-                  Case 2 · without OCR (chatbot / free questions)
-                </span>
-                <p>The chatbot calls /rag/protocol directly with what the user types:</p>
-                <p lang="fr">« Est-ce que j’arrête les diurétiques le matin ? »</p>
-                <p>No photo, no OCR. Same RAG endpoint, independent question.</p>
+                <span className="nudge-decision-label">{t("Case 2 · without OCR (chatbot / free questions)")}</span>
+                <p>{t("The chatbot calls /rag/protocol directly with what the user types:")}</p>
+                <p lang="fr">{t("« Est-ce que j’arrête les diurétiques le matin ? »")}</p>
+                <p>{t("No photo, no OCR. Same RAG endpoint, independent question.")}</p>
               </article>
             </div>
             <div className="case-table-wrap">
               <table className="case-table">
-                <caption>Summary table</caption>
+                <caption>{t("Summary table")}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Usage</th>
-                    <th scope="col">OCR?</th>
-                    <th scope="col">RAG?</th>
+                    <th scope="col">{t("Usage")}</th>
+                    <th scope="col">{t("OCR?")}</th>
+                    <th scope="col">{t("RAG?")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {usageRows.map((row) => (
                     <tr key={row[0]}>
                       {row.map((cell) => (
-                        <td key={cell}>{cell}</td>
+                        <td key={cell}>{t(cell)}</td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="nudge-problem">
-              So: the RAG does not need the OCR, but in the scanner, the RAG questions do come from
-              the OCR result.
-            </p>
+            <p className="nudge-problem">{t("So: the RAG does not need the OCR, but in the scanner, the RAG questions do come from the OCR result.")}</p>
 
-            <h3 className="case-subtitle">Who does what</h3>
+            <h3 className="case-subtitle">{t("Who does what")}</h3>
             <div className="case-table-wrap">
               <table className="case-table">
                 <thead>
                   <tr>
-                    <th scope="col">Step</th>
-                    <th scope="col">Tool</th>
-                    <th scope="col">Role</th>
+                    <th scope="col">{t("Step")}</th>
+                    <th scope="col">{t("Tool")}</th>
+                    <th scope="col">{t("Role")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {whoDoesWhat.map((row) => (
                     <tr key={row[0]}>
                       {row.map((cell) => (
-                        <td key={cell}>{cell}</td>
+                        <td key={cell}>{t(cell)}</td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="nudge-problem">
-              FAISS is a similarity search library, not a full vector database like Pinecone or
-              Chroma. Here the index lives in memory and is built at startup from the JSON file.
-            </p>
+            <p className="nudge-problem">{t("FAISS is a similarity search library, not a full vector database like Pinecone or Chroma. Here the index lives in memory and is built at startup from the JSON file.")}</p>
           </section>
 
           <section id="audio-backend" className="nudge-section nudge-reveal">
-            <SectionTitle number="07">Audio backend and live call</SectionTitle>
-            <p className="nudge-problem">
-              The FastAPI backend receives an audio file, converts it with FFmpeg to WAV mono 16
-              kHz, transcribes it, and summarizes it with an LLM.
-            </p>
-            <p className="nudge-problem">
-              Three interfaces (React, TypeScript, Vite): file upload, microphone recording, and
-              live call.
-            </p>
-            <p className="nudge-problem">
-              The live call is peer-to-peer WebRTC audio between doctor and patient, joined with a
-              6-character room code. Supabase Realtime is used only to exchange the signaling
-              messages; the audio does not go through it. The call is recorded locally and sent to
-              the backend when it ends. Transcription is not real time in this version.
-            </p>
+            <SectionTitle number="07">{t("Audio backend and live call")}</SectionTitle>
+            <p className="nudge-problem">{t("The FastAPI backend receives an audio file, converts it with FFmpeg to WAV mono 16 kHz, transcribes it, and summarizes it with an LLM.")}</p>
+            <p className="nudge-problem">{t("Three interfaces (React, TypeScript, Vite): file upload, microphone recording, and live call.")}</p>
+            <p className="nudge-problem">{t("The live call is peer-to-peer WebRTC audio between doctor and patient, joined with a 6-character room code. Supabase Realtime is used only to exchange the signaling messages; the audio does not go through it. The call is recorded locally and sent to the backend when it ends. Transcription is not real time in this version.")}</p>
           </section>
 
           <section id="technical-decisions" className="nudge-section nudge-reveal">
-            <SectionTitle number="08">Technical decisions</SectionTitle>
+            <SectionTitle number="08">{t("Technical decisions")}</SectionTitle>
             <div className="nudge-decisions-grid">
               {decisions.map((decision, index) => (
                 <article className="nudge-decision-card" key={decision.problem}>
@@ -784,16 +735,16 @@ function AnesthesiaCaseStudy() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <span className="nudge-decision-label">Problem</span>
-                    <p>{decision.problem}</p>
+                    <span className="nudge-decision-label">{t("Problem")}</span>
+                    <p>{t(decision.problem)}</p>
                   </div>
                   <div>
-                    <span className="nudge-decision-label">My choice</span>
-                    <p>{decision.choice}</p>
+                    <span className="nudge-decision-label">{t("My choice")}</span>
+                    <p>{t(decision.choice)}</p>
                   </div>
                   <div>
-                    <span className="nudge-decision-label">Why</span>
-                    <p>{decision.why}</p>
+                    <span className="nudge-decision-label">{t("Why")}</span>
+                    <p>{t(decision.why)}</p>
                   </div>
                 </article>
               ))}
@@ -801,21 +752,21 @@ function AnesthesiaCaseStudy() {
           </section>
 
           <section id="known-limits" className="nudge-section nudge-reveal">
-            <SectionTitle number="09">Known limits and next steps</SectionTitle>
+            <SectionTitle number="09">{t("Known limits and next steps")}</SectionTitle>
             <div className="nudge-built-grid case-relation-grid">
               <article className="nudge-built-card">
-                <span className="nudge-decision-label">Limits</span>
+                <span className="nudge-decision-label">{t("Limits")}</span>
                 <ul>
                   {limits.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>{t(item)}</li>
                   ))}
                 </ul>
               </article>
               <article className="nudge-built-card">
-                <span className="nudge-decision-label">Next steps</span>
+                <span className="nudge-decision-label">{t("Next steps")}</span>
                 <ul>
                   {nextSteps.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>{t(item)}</li>
                   ))}
                 </ul>
               </article>
@@ -823,10 +774,10 @@ function AnesthesiaCaseStudy() {
           </section>
 
           <section id="stack" className="nudge-section nudge-reveal">
-            <SectionTitle number="10">Stack</SectionTitle>
+            <SectionTitle number="10">{t("Stack")}</SectionTitle>
             <div className="tags nudge-stack">
               {stack.map((item) => (
-                <span key={item}>{item}</span>
+                <span key={item}>{t(item)}</span>
               ))}
             </div>
           </section>
@@ -834,14 +785,12 @@ function AnesthesiaCaseStudy() {
       </div>
       <div className="nudge-bottom container">
         <Link to="/" className="button button-primary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <dialog
         ref={dialogRef}
         className="nudge-lightbox"
-        aria-label={activeFlow?.title ?? "Pipeline"}
+        aria-label={t(activeFlow?.title) ?? "Pipeline"}
         onClose={() => setActiveFlowId(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
@@ -852,7 +801,7 @@ function AnesthesiaCaseStudy() {
             type="button"
             className="icon-button nudge-lightbox-close"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Close image"
+            aria-label={t("Close image")}
             autoFocus
           >
             <X size={20} />
@@ -860,7 +809,7 @@ function AnesthesiaCaseStudy() {
           {activeFlow && (
             <>
               <pre className="case-flow-zoom" tabIndex={0}>
-                {activeFlow.diagram}
+                {t(activeFlow.diagram)}
               </pre>
               <p>{activeFlow.caption ?? activeFlow.title}</p>
             </>

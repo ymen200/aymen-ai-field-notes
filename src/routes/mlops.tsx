@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { useT } from "@/i18n";
+import { fr } from "@/i18n/fr/mlops";
 import {
   Activity,
   ArrowLeft,
@@ -212,19 +215,21 @@ export const Route = createFileRoute("/mlops")({
 });
 
 function SectionTitle({ number, children }: { number: string; children: string }) {
+  const t = useT(fr);
   return (
     <div className="nudge-section-title">
-      <span>{number}</span>
+      <span>{t(number)}</span>
       <h2>{children}</h2>
     </div>
   );
 }
 
 function BulletList({ items }: { items: string[] }) {
+  const t = useT(fr);
   return (
     <ul className="finorix-steps case-bullets">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>{t(item)}</li>
       ))}
     </ul>
   );
@@ -239,21 +244,22 @@ function TwoColumnTable({
   head: [string, string];
   rows: string[][];
 }) {
+  const t = useT(fr);
   return (
     <div className="case-table-wrap">
       <table className="case-table">
-        <caption>{caption}</caption>
+        <caption>{t(caption)}</caption>
         <thead>
           <tr>
-            <th scope="col">{head[0]}</th>
-            <th scope="col">{head[1]}</th>
+            <th scope="col">{t(head[0])}</th>
+            <th scope="col">{t(head[1])}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row[0]}>
-              <td>{row[0]}</td>
-              <td>{row[1]}</td>
+              <td>{t(row[0])}</td>
+              <td>{t(row[1])}</td>
             </tr>
           ))}
         </tbody>
@@ -263,6 +269,7 @@ function TwoColumnTable({
 }
 
 function MlopsCaseStudy() {
+  const t = useT(fr);
   const [activeSection, setActiveSection] = useState("overview");
   const [zoomed, setZoomed] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -335,160 +342,135 @@ function MlopsCaseStudy() {
   return (
     <div className="nudge-page anesthesia-page mlops-page" ref={pageRef}>
       <div className="nudge-topbar container">
-        <Link to="/" className="wordmark" aria-label="Aymen Ouerghi portfolio">
-          aymen<span>.</span>
-          <span className="wordmark-suffix"> / portfolio</span>
+        <Link to="/" className="wordmark" aria-label={t("Aymen Ouerghi portfolio")}>{t("aymen")}<span>.</span>
+          <span className="wordmark-suffix">{" "}{t("/ portfolio")}</span>
         </Link>
+        <LanguageSwitch />
         <Link to="/" className="button button-secondary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <header className="nudge-header container">
-        <span className="eyebrow">CASE STUDY</span>
-        <h1>{title}</h1>
-        <p className="nudge-role">Academic project · MLOps (ESPRIT)</p>
-        <p className="nudge-period">October – November 2026</p>
-        <div className="tags" aria-label="Project stack">
+        <span className="eyebrow">{t("CASE STUDY")}</span>
+        <h1>{t(title)}</h1>
+        <p className="nudge-role">{t("Academic project · MLOps (ESPRIT)")}</p>
+        <p className="nudge-period">{t("October – November 2026")}</p>
+        <div className="tags" aria-label={t("Project stack")}>
           {headerBadges.map((item) => (
-            <span key={item}>{item}</span>
+            <span key={item}>{t(item)}</span>
           ))}
         </div>
       </header>
       <div className="nudge-layout container">
         <aside className="nudge-side-nav">
-          <span className="eyebrow">ON THIS PAGE</span>
-          <nav aria-label="Case study sections">
+          <span className="eyebrow">{t("ON THIS PAGE")}</span>
+          <nav aria-label={t("Case study sections")}>
             {sections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
                 aria-current={activeSection === section.id ? "location" : undefined}
               >
-                {section.label}
+                {t(section.label)}
               </a>
             ))}
           </nav>
         </aside>
         <main>
           <section id="overview" className="nudge-section nudge-reveal">
-            <SectionTitle number="01">Overview</SectionTitle>
-            <p className="nudge-problem">{overview}</p>
-            <p className="nudge-problem">
-              Built as part of an Advanced ML Engineering &amp; Operations curriculum (ESPRIT).
-            </p>
-            <p className="nudge-problem">
-              Status: educational MLOps project focused on the full lifecycle (train → serve →
-              orchestrate → track → monitor). Not intended as a hardened production service.
-            </p>
+            <SectionTitle number="01">{t("Overview")}</SectionTitle>
+            <p className="nudge-problem">{t(overview)}</p>
+            <p className="nudge-problem">{t("Built as part of an Advanced ML Engineering & Operations curriculum (ESPRIT).")}</p>
+            <p className="nudge-problem">{t("Status: educational MLOps project focused on the full lifecycle (train → serve → orchestrate → track → monitor). Not intended as a hardened production service.")}</p>
           </section>
 
           <section id="what-i-built" className="nudge-section nudge-reveal">
-            <SectionTitle number="02">What I built</SectionTitle>
-            <p className="nudge-problem">{intro}</p>
+            <SectionTitle number="02">{t("What I built")}</SectionTitle>
+            <p className="nudge-problem">{t(intro)}</p>
             <div className="nudge-built-grid">
               {built.map((block) => (
                 <article className="nudge-built-card" key={block.title}>
                   <block.icon size={22} />
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
+                  <h3>{t(block.title)}</h3>
+                  <p>{t(block.text)}</p>
                 </article>
               ))}
             </div>
-            <h3 className="case-subtitle">Key features</h3>
+            <h3 className="case-subtitle">{t("Key features")}</h3>
             <BulletList items={keyFeatures} />
           </section>
 
           <section id="architecture" className="nudge-section nudge-reveal">
-            <SectionTitle number="03">Architecture</SectionTitle>
+            <SectionTitle number="03">{t("Architecture")}</SectionTitle>
             <figure className="nudge-figure case-flow">
               <div className="case-flow-frame">
                 <div className="case-flow-bar">
-                  <span>{architecture.title}</span>
+                  <span>{t(architecture.title)}</span>
                   <button
                     type="button"
                     onClick={() => setZoomed(true)}
-                    aria-label={`Zoom: ${architecture.title}`}
+                    aria-label={`${t("Zoom")}: ${t(architecture.title)}`}
                   >
-                    <Expand size={13} />
-                    Click to zoom
-                  </button>
+                    <Expand size={13} />{t("Click to zoom")}</button>
                 </div>
-                <pre tabIndex={0}>{architecture.diagram}</pre>
+                <pre tabIndex={0}>{t(architecture.diagram)}</pre>
               </div>
-              <figcaption>{architecture.caption}</figcaption>
+              <figcaption>{t(architecture.caption)}</figcaption>
             </figure>
           </section>
 
           <section id="the-model" className="nudge-section nudge-reveal">
-            <SectionTitle number="04">The model</SectionTitle>
-            <p className="nudge-problem">
-              Algorithm: RandomForestClassifier (scikit-learn ensemble).
-            </p>
-            <p className="nudge-problem">
-              Dataset: Churn_Modelling.csv, 10,000 bank customers, 14 raw columns. The target is
-              Exited (1 = churned, 0 = stayed).
-            </p>
-            <h3 className="case-subtitle">Preprocessing</h3>
+            <SectionTitle number="04">{t("The model")}</SectionTitle>
+            <p className="nudge-problem">{t("Algorithm: RandomForestClassifier (scikit-learn ensemble).")}</p>
+            <p className="nudge-problem">{t("Dataset: Churn_Modelling.csv, 10,000 bank customers, 14 raw columns. The target is Exited (1 = churned, 0 = stayed).")}</p>
+            <h3 className="case-subtitle">{t("Preprocessing")}</h3>
             <BulletList items={preprocessing} />
-            <h3 className="case-subtitle">Input features used by the model</h3>
+            <h3 className="case-subtitle">{t("Input features used by the model")}</h3>
             <div className="tags nudge-stack">
               {features.map((item) => (
-                <span key={item}>{item}</span>
+                <span key={item}>{t(item)}</span>
               ))}
             </div>
-            <h3 className="case-subtitle">
-              Configurable hyperparameters (via CLI / API /retrain)
-            </h3>
+            <h3 className="case-subtitle">{t("Configurable hyperparameters (via CLI / API /retrain)")}</h3>
             <BulletList items={hyperparameters} />
-            <h3 className="case-subtitle">Evaluation</h3>
-            <p className="nudge-problem">
-              Accuracy, classification report, and confusion matrix. The trained model is serialized
-              to classifier.joblib and can be logged as an MLflow artifact.
-            </p>
+            <h3 className="case-subtitle">{t("Evaluation")}</h3>
+            <p className="nudge-problem">{t("Accuracy, classification report, and confusion matrix. The trained model is serialized to classifier.joblib and can be logged as an MLflow artifact.")}</p>
           </section>
 
           <section id="code-quality" className="nudge-section nudge-reveal">
-            <SectionTitle number="05">Code quality &amp; testing</SectionTitle>
-            <p className="nudge-problem">
-              Quality gates are integrated into the Prefect orchestration flow so formatting,
-              linting, security, and tests run before training and serving.
-            </p>
+            <SectionTitle number="05">{t("Code quality & testing")}</SectionTitle>
+            <p className="nudge-problem">{t("Quality gates are integrated into the Prefect orchestration flow so formatting, linting, security, and tests run before training and serving.")}</p>
             <TwoColumnTable
               caption="Quality tools"
               head={["Tool", "Role in this project"]}
               rows={qualityTools}
             />
-            <h3 className="case-subtitle">pytest coverage (test_model.py)</h3>
+            <h3 className="case-subtitle">{t("pytest coverage (test_model.py)")}</h3>
             <ul className="finorix-steps case-bullets">
               {tests.map(([name, text]) => (
                 <li key={name}>
-                  <strong>{name}</strong> {text}
+                  <strong>{t(name)}</strong> {t(text)}
                 </li>
               ))}
             </ul>
-            <p className="nudge-problem">
-              Together, these tools enforce a basic CI-style quality loop: format → lint → security
-              scan → unit tests → train / deploy.
-            </p>
+            <p className="nudge-problem">{t("Together, these tools enforce a basic CI-style quality loop: format → lint → security scan → unit tests → train / deploy.")}</p>
           </section>
 
           <section id="api" className="nudge-section nudge-reveal">
-            <SectionTitle number="06">API highlights</SectionTitle>
+            <SectionTitle number="06">{t("API highlights")}</SectionTitle>
             <TwoColumnTable caption="Endpoints" head={["Endpoint", "Role"]} rows={endpoints} />
           </section>
 
           <section id="what-this-demonstrates" className="nudge-section nudge-reveal">
-            <SectionTitle number="07">What this demonstrates</SectionTitle>
+            <SectionTitle number="07">{t("What this demonstrates")}</SectionTitle>
             <BulletList items={demonstrates} />
           </section>
 
           <section id="stack" className="nudge-section nudge-reveal">
-            <SectionTitle number="08">Stack</SectionTitle>
+            <SectionTitle number="08">{t("Stack")}</SectionTitle>
             <TwoColumnTable caption="Tech stack" head={["Layer", "Tools"]} rows={stackLayers} />
             <div className="tags nudge-stack case-stack-tags">
               {stack.map((item) => (
-                <span key={item}>{item}</span>
+                <span key={item}>{t(item)}</span>
               ))}
             </div>
             <a
@@ -497,22 +479,18 @@ function MlopsCaseStudy() {
               rel="noreferrer"
               className="button button-secondary case-repo-link"
             >
-              <Github size={16} />
-              View the project on GitHub
-            </a>
+              <Github size={16} />{t("View the project on GitHub")}</a>
           </section>
         </main>
       </div>
       <div className="nudge-bottom container">
         <Link to="/" className="button button-primary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <dialog
         ref={dialogRef}
         className="nudge-lightbox"
-        aria-label={architecture.title}
+        aria-label={t(architecture.title)}
         onClose={() => setZoomed(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
@@ -523,7 +501,7 @@ function MlopsCaseStudy() {
             type="button"
             className="icon-button nudge-lightbox-close"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Close image"
+            aria-label={t("Close image")}
             autoFocus
           >
             <X size={20} />
@@ -531,9 +509,9 @@ function MlopsCaseStudy() {
           {zoomed && (
             <>
               <pre className="case-flow-zoom" tabIndex={0}>
-                {architecture.diagram}
+                {t(architecture.diagram)}
               </pre>
-              <p>{architecture.caption}</p>
+              <p>{t(architecture.caption)}</p>
             </>
           )}
         </div>

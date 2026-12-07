@@ -6,12 +6,15 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  retainSearchParams,
+  stripSearchParams,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { useLang } from "../i18n";
 
 function NotFoundComponent() {
   return (
@@ -74,6 +77,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // The site language is a URL param kept across every navigation; English is the default.
+  validateSearch: (search: Record<string, unknown>): { lang?: "en" | "fr" } =>
+    search["lang"] === "fr" ? { lang: "fr" } : {},
+  search: {
+    middlewares: [stripSearchParams({ lang: "en" }), retainSearchParams(["lang"])],
+  },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -112,8 +121,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useLang();
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

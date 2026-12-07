@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { useT } from "@/i18n";
+import { fr } from "@/i18n/fr/home";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -188,18 +191,20 @@ function SectionHeading({
   title: string;
   subtitle: string;
 }) {
+  const t = useT(fr);
   return (
     <div className="section-heading">
       <div>
         <span className="eyebrow">
-          <span className="section-number">{number}</span> / {subtitle}
+          <span className="section-number">{t(number)}</span> / {t(subtitle)}
         </span>
-        <h2>{title}</h2>
+        <h2>{t(title)}</h2>
       </div>
     </div>
   );
 }
 function Portfolio() {
+  const t = useT(fr);
   const [menuOpen, setMenuOpen] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -209,23 +214,22 @@ function Portfolio() {
     <div className="portfolio">
       <header className="site-header">
         <div className="header-inner">
-          <a className="wordmark" href="#home" aria-label="Aymen Ouerghi home">
-            aymen<span>.</span>
-            <span className="wordmark-suffix"> / portfolio</span>
+          <a className="wordmark" href="#home" aria-label={t("Aymen Ouerghi home")}>{t("aymen")}<span>.</span>
+            <span className="wordmark-suffix">{" "}{t("/ portfolio")}</span>
           </a>
-          <nav aria-label="Main navigation" className="desktop-nav">
+          <nav aria-label={t("Main navigation")} className="desktop-nav">
             {nav.map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`}>
-                {item}
+                {t(item)}
               </a>
             ))}
           </nav>
-          <a className="header-contact" href="mailto:aymen.ouerghi@esprit.tn">
-            Let’s talk <ArrowUpRight size={15} />
+          <a className="header-contact" href="mailto:aymen.ouerghi@esprit.tn">{t("Let’s talk")}{" "}<ArrowUpRight size={15} />
           </a>
+          <LanguageSwitch />
           <button
             className="menu-toggle"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-label={menuOpen ? t("Close navigation") : t("Open navigation")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
           >
@@ -233,10 +237,10 @@ function Portfolio() {
           </button>
         </div>
         {menuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
+          <nav className="mobile-nav" aria-label={t("Mobile navigation")}>
             {nav.map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
-                {item}
+                {t(item)}
                 <ArrowUpRight size={16} />
               </a>
             ))}
@@ -247,46 +251,31 @@ function Portfolio() {
         <section id="home" className="hero container">
           <div className="hero-copy">
             <div className="availability">
-              <span className="status-dot" /> OPEN TO PFE INTERNSHIP{" "}
-              <span className="badge-divider">/</span> JAN – FEB 2027
-            </div>
-            <p className="hero-intro">Hello, I’m Aymen.</p>
-            <h1>
-              Aymen
-              <br />
-              <span>Ouerghi</span>
+              <span className="status-dot" />{" "}{t("OPEN TO PFE INTERNSHIP")}{" "}
+              <span className="badge-divider">/</span>{" "}{t("JAN – FEB 2027")}</div>
+            <p className="hero-intro">{t("Hello, I’m Aymen.")}</p>
+            <h1>{t("Aymen")}<br />
+              <span>{t("Ouerghi")}</span>
               <span className="name-dot">.</span>
             </h1>
-            <p className="hero-role">
-              AI Engineer <span>·</span> Agentic Systems
-              <br className="role-break" /> <span>·</span> Low-resource NLP
-            </p>
-            <p className="hero-description">
-              Seeking a PFE internship in AI agents / NLP
-              <br className="desktop-break" /> starting January or February 2027.
-            </p>
+            <p className="hero-role">{t("AI Engineer")}{" "}<span>·</span>{" "}{t("Agentic Systems")}<br className="role-break" /> <span>·</span>{" "}{t("Low-resource NLP")}</p>
+            <p className="hero-description">{t("Seeking a PFE internship in AI agents / NLP")}<br className="desktop-break" />{" "}{t("starting January or February 2027.")}</p>
             <p className="hero-education">
-              <MapPin size={14} /> Tunis, Tunisia <span>·</span> ESPRIT <span>·</span> Graduating
-              2027
-            </p>
+              <MapPin size={14} />{" "}{t("Tunis, Tunisia")}{" "}<span>·</span>{" "}{t("ESPRIT")}{" "}<span>·</span>{" "}{t("Graduating 2027")}</p>
             <div className="hero-actions">
               <a href={cv.url} download="Aymen_Ouerghi_CV.pdf" className="button button-primary">
-                <Download size={17} />
-                Download CV
-              </a>
+                <Download size={17} />{t("Download CV")}</a>
               <External href="https://github.com/ymen200" className="button button-secondary">
-                <Github size={17} />
-                GitHub
-                <ArrowUpRight size={13} />
+                <Github size={17} />{t("GitHub")}<ArrowUpRight size={13} />
               </External>
               <External
                 href="https://linkedin.com/in/aymen-ouerghi-980bba246"
                 className="icon-button"
               >
                 <Linkedin size={19} />
-                <span className="sr-only">LinkedIn</span>
+                <span className="sr-only">{t("LinkedIn")}</span>
               </External>
-              <a href="mailto:aymen.ouerghi@esprit.tn" className="icon-button" aria-label="Email">
+              <a href="mailto:aymen.ouerghi@esprit.tn" className="icon-button" aria-label={t("Email")}>
                 <Mail size={19} />
               </a>
             </div>
@@ -295,52 +284,47 @@ function Portfolio() {
             <div className="portrait-grid" />
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
-            <span className="portrait-coordinate coord-top">&lt; engineer /&gt;</span>
+            <span className="portrait-coordinate coord-top">{t("< engineer />")}</span>
             <div className="portrait-frame">
               <img
                 src={portrait.url}
                 width={666}
                 height={612}
                 fetchPriority="high"
-                alt="Aymen Ouerghi at ESPRIT"
+                alt={t("Aymen Ouerghi at ESPRIT")}
               />
             </div>
             <span className="floating-label label-agents">
-              <Workflow size={14} /> Agentic AI
-            </span>
+              <Workflow size={14} />{" "}{t("Agentic AI")}</span>
             <span className="floating-label label-nlp">
-              <AudioLines size={14} /> Low-resource NLP
-            </span>
+              <AudioLines size={14} />{" "}{t("Low-resource NLP")}</span>
             <div className="portrait-caption">
-              <span className="status-dot" /> Building with purpose.
-            </div>
+              <span className="status-dot" />{" "}{t("Building with purpose.")}</div>
           </div>
           <a className="scroll-hint" href="#projects">
-            <ArrowDown size={14} />
-            EXPLORE MY WORK
-          </a>
-          <span className="hero-side-note">DATA → MODELS → AGENTS → DEPLOY</span>
+            <ArrowDown size={14} />{t("EXPLORE MY WORK")}</a>
+          <span className="hero-side-note">{t("DATA → MODELS → AGENTS → DEPLOY")}</span>
         </section>
-        <div className="highlights container" aria-label="Project and learning highlights">
+        <div className="highlights container" aria-label={t("Project and learning highlights")}>
           <div>
             <strong>
               ~13<span>%</span>
             </strong>
-            <p>WER on Tunisian Whisper</p>
+            <p>{t("WER on Tunisian Whisper")}</p>
           </div>
           <div>
             <strong>
               80<span>%</span>
             </strong>
-            <p>C bug-detection accuracy</p>
+            <p>{t("C bug-detection accuracy")}</p>
           </div>
           <div>
             <strong>~41</strong>
-            <p>Oracle reports, natural language</p>
+            <p>{t("Oracle reports, natural language")}</p>
           </div>
           <div>
             <strong>7</strong>
-            <p>NVIDIA DLI certifications</p>
+            <p>{t("NVIDIA DLI certifications")}</p>
           </div>
         </div>
         <section id="projects" className="section container">
@@ -350,9 +334,7 @@ function Portfolio() {
               title="Selected work"
               subtitle="PROBLEMS → WORKING SYSTEMS"
             />
-            <External href="https://github.com/ymen200?tab=repositories" className="text-link">
-              All repositories
-              <ArrowUpRight size={15} />
+            <External href="https://github.com/ymen200?tab=repositories" className="text-link">{t("All repositories")}<ArrowUpRight size={15} />
             </External>
           </div>
           <div className="project-grid">
@@ -361,48 +343,46 @@ function Portfolio() {
                 <div className={`project-visual visual-${i}`} aria-hidden="true">
                   <div className="visual-topline">
                     <project.icon size={21} />
-                    <span>0{i + 1} / SYSTEM OVERVIEW</span>
+                    <span>0{i + 1}{" "}{t("/ SYSTEM OVERVIEW")}</span>
                   </div>
                   <div className="pipeline">
                     {project.nodes.map((node, j) => (
                       <div className="pipeline-unit" key={node}>
-                        <span className="pipeline-node">{node}</span>
+                        <span className="pipeline-node">{t(node)}</span>
                         {j < 2 && <ArrowRight size={13} />}
                       </div>
                     ))}
                   </div>
                   <div className="visual-bottom">
                     <span className="status-dot" />
-                    {project.result}
+                    {t(project.result)}
                   </div>
                 </div>
                 <div className="project-body">
-                  <span className="eyebrow project-category">{project.category}</span>
-                  <h3>{project.name}</h3>
-                  <p className="project-org">{project.org}</p>
-                  <p className="project-date">{project.date}</p>
+                  <span className="eyebrow project-category">{t(project.category)}</span>
+                  <h3>{t(project.name)}</h3>
+                  <p className="project-org">{t(project.org)}</p>
+                  <p className="project-date">{t(project.date)}</p>
                   <div className="project-problem">
-                    <span className="small-label">THE PROBLEM</span>
-                    <p>{project.problem}</p>
+                    <span className="small-label">{t("THE PROBLEM")}</span>
+                    <p>{t(project.problem)}</p>
                   </div>
                   <div className="project-work">
-                    <span className="small-label">WHAT I BUILT</span>
-                    <p>{project.work}</p>
+                    <span className="small-label">{t("WHAT I BUILT")}</span>
+                    <p>{t(project.work)}</p>
                   </div>
                   <div className="tags">
                     {project.stack.map((s) => (
-                      <span key={s}>{s}</span>
+                      <span key={s}>{t(s)}</span>
                     ))}
                   </div>
                   {project.url && <External href={project.url} className="project-link">
-                    <Github size={15} />
-                    View on GitHub
-                    <ArrowUpRight size={16} />
+                    <Github size={15} />{t("View on GitHub")}<ArrowUpRight size={16} />
                   </External>}
                   {project.caseStudy && (
                     <Link to={project.caseStudy} className="project-link project-case-study">
                       <BookOpen size={15} />
-                      {project.caseStudy === NUDGE_CASE_STUDY ? "Read the case study" : "View the case study →"}
+                      {project.caseStudy === NUDGE_CASE_STUDY ? t("Read the case study") : t("View the case study →")}
                       {project.caseStudy === NUDGE_CASE_STUDY && <ArrowRight size={16} />}
                     </Link>
                   )}
@@ -413,17 +393,12 @@ function Portfolio() {
           <Link to={NUDGE_CASE_STUDY} className="case-study-band">
             <div className="case-study-copy">
               <span className="eyebrow">
-                <BookOpen size={15} /> CASE STUDY
-              </span>
-              <h3>Inside Nudge: how the Sourcer finds and qualifies B2B leads</h3>
-              <p>
-                The problem, my scope, what I built, the detailed flow and the technical decisions
-                behind the Sourcer and the Global Orchestrator.
-              </p>
-              <span className="case-study-meta">AI Developer · Feb – Aug 2026 · Addvocate</span>
+                <BookOpen size={15} />{" "}{t("CASE STUDY")}</span>
+              <h3>{t("Inside Nudge: how the Sourcer finds and qualifies B2B leads")}</h3>
+              <p>{t("The problem, my scope, what I built, the detailed flow and the technical decisions behind the Sourcer and the Global Orchestrator.")}</p>
+              <span className="case-study-meta">{t("AI Developer · Feb – Aug 2026 · Addvocate")}</span>
             </div>
-            <span className="case-study-cta">
-              Read the case study <ArrowRight size={16} />
+            <span className="case-study-cta">{t("Read the case study")}{" "}<ArrowRight size={16} />
             </span>
           </Link>
         </section>
@@ -431,39 +406,29 @@ function Portfolio() {
           <SectionHeading number="02" title="Built in the real world" subtitle="EXPERIENCE" />
           <div className="experience-list">
             <article className="experience-row">
-              <div className="experience-date">
-                Feb – Aug 2026<span>Part-time</span>
+              <div className="experience-date">{t("Feb – Aug 2026")}<span>{t("Part-time")}</span>
               </div>
               <div className="experience-content">
                 <div className="experience-title">
-                  <h3>AI Developer</h3>
-                  <span className="company">Addvocate</span>
+                  <h3>{t("AI Developer")}</h3>
+                  <span className="company">{t("Addvocate")}</span>
                 </div>
-                <p>
-                  Built the Nudge agentic B2B outbound platform: lead discovery and enrichment, an
-                  MCP Sourcer server, and a FastAPI orchestrator to coordinate campaigns and
-                  multi-agent handoffs.
-                </p>
-                <div className="experience-tech">LangGraph · MCP · Neo4j · FastAPI · Docker</div>
+                <p>{t("Built the Nudge agentic B2B outbound platform: lead discovery and enrichment, an MCP Sourcer server, and a FastAPI orchestrator to coordinate campaigns and multi-agent handoffs.")}</p>
+                <div className="experience-tech">{t("LangGraph · MCP · Neo4j · FastAPI · Docker")}</div>
               </div>
               <Workflow className="experience-icon" size={22} />
             </article>
             <article className="experience-row">
-              <div className="experience-date">
-                Aug – Sep 2025<span>Internship</span>
+              <div className="experience-date">{t("Aug – Sep 2025")}<span>{t("Internship")}</span>
               </div>
               <div className="experience-content">
                 <div className="experience-title">
-                  <h3>AI & Web Intern</h3>
-                  <span className="company">BH Leasing</span>
+                  <h3>{t("AI & Web Intern")}</h3>
+                  <span className="company">{t("BH Leasing")}</span>
                 </div>
-                <p>
-                  Developed Finorix, a chatbot that lets business teams query ~41 Oracle reports in
-                  natural language. Added semantic retrieval, Redis caching, and secure LDAP /
-                  Active Directory authentication.
-                </p>
-                <div className="experience-tech">Python · Django · MiniLM · Oracle · Redis</div>
-                <Link to="/finorix" className="project-link project-case-study">View the case study →</Link>
+                <p>{t("Developed Finorix, a chatbot that lets business teams query ~41 Oracle reports in natural language. Added semantic retrieval, Redis caching, and secure LDAP / Active Directory authentication.")}</p>
+                <div className="experience-tech">{t("Python · Django · MiniLM · Oracle · Redis")}</div>
+                <Link to="/finorix" className="project-link project-case-study">{t("View the case study →")}</Link>
               </div>
               <Code2 className="experience-icon" size={22} />
             </article>
@@ -473,31 +438,20 @@ function Portfolio() {
           <div className="play-card">
             <div className="play-copy">
               <span className="eyebrow">
-                <Gamepad2 size={15} /> A LITTLE LESS SERIOUS. JUST AS CURIOUS.
-              </span>
-              <h2>
-                What if you designed
-                <br />
-                the reward?
-              </h2>
-              <p>
-                Meet <strong>Reward Designer</strong>. Set a robot’s rewards and watch it learn with
-                Q-learning. A hands-on experiment in reinforcement learning, right in your browser.
-              </p>
+                <Gamepad2 size={15} />{" "}{t("A LITTLE LESS SERIOUS. JUST AS CURIOUS.")}</span>
+              <h2>{t("What if you designed")}<br />{t("the reward?")}</h2>
+              <p>{t("Meet")}{" "}<strong>{t("Reward Designer")}</strong>{t(". Set a robot’s rewards and watch it learn with Q-learning. A hands-on experiment in reinforcement learning, right in your browser.")}</p>
               <External
                 href="https://ymen200.github.io/reward-designer/"
                 className="button button-secondary"
-              >
-                Play Reward Designer
-                <ArrowUpRight size={17} />
+              >{t("Play Reward Designer")}<ArrowUpRight size={17} />
               </External>
-              <span className="play-note">Tabular Q-learning · TypeScript · No installation</span>
+              <span className="play-note">{t("Tabular Q-learning · TypeScript · No installation")}</span>
             </div>
             <div className="game-art" aria-hidden="true">
               <div className="game-top">
                 <span>
-                  <span className="status-dot" /> REWARD DESIGNER
-                </span>
+                  <span className="status-dot" />{" "}{t("REWARD DESIGNER")}</span>
                 <span>Q(s, a)</span>
               </div>
               <div className="game-grid">
@@ -524,9 +478,7 @@ function Portfolio() {
                   </div>
                 ))}
               </div>
-              <div className="game-bottom">
-                EXPLORE<span>→</span>LEARN<span>→</span>ADAPT
-              </div>
+              <div className="game-bottom">{t("EXPLORE")}<span>→</span>{t("LEARN")}<span>→</span>{t("ADAPT")}</div>
             </div>
           </div>
         </section>
@@ -536,10 +488,10 @@ function Portfolio() {
             {skills.map((group) => (
               <div className="skill-group" key={group.title}>
                 <group.icon size={20} />
-                <h3>{group.title}</h3>
+                <h3>{t(group.title)}</h3>
                 <div className="tags">
                   {group.items.map((s) => (
-                    <span key={s}>{s}</span>
+                    <span key={s}>{t(s)}</span>
                   ))}
                 </div>
               </div>
@@ -549,19 +501,19 @@ function Portfolio() {
             <div className="education-card">
               <GraduationCap size={23} />
               <div>
-                <span className="eyebrow">EDUCATION</span>
-                <h3>AI Engineering · ESPRIT</h3>
-                <p>2024 – 2027 · Tunis, Tunisia</p>
-                <p className="education-extra">Integrated CS preparatory cycle · 2022 – 2024</p>
+                <span className="eyebrow">{t("EDUCATION")}</span>
+                <h3>{t("AI Engineering · ESPRIT")}</h3>
+                <p>{t("2024 – 2027 · Tunis, Tunisia")}</p>
+                <p className="education-extra">{t("Integrated CS preparatory cycle · 2022 – 2024")}</p>
               </div>
             </div>
             <details className="certificates">
               <summary>
                 <Award size={23} />
                 <div>
-                  <span className="eyebrow">CONTINUOUS LEARNING</span>
-                  <h3>7 NVIDIA DLI certifications</h3>
-                  <p>Agents, transformers, LLMs & diffusion models</p>
+                  <span className="eyebrow">{t("CONTINUOUS LEARNING")}</span>
+                  <h3>{t("7 NVIDIA DLI certifications")}</h3>
+                  <p>{t("Agents, transformers, LLMs & diffusion models")}</p>
                 </div>
                 <span className="details-plus">+</span>
               </summary>
@@ -569,14 +521,14 @@ function Portfolio() {
                 {certificates.map((c) => (
                   <li key={c}>
                     <Check size={14} />
-                    {c}
+                    {t(c)}
                   </li>
                 ))}
               </ul>
             </details>
           </div>
           <div className="languages">
-            <span className="eyebrow">LANGUAGES</span>
+            <span className="eyebrow">{t("LANGUAGES")}</span>
             {[
               ["Arabic", "Native"],
               ["English", "B2"],
@@ -584,54 +536,38 @@ function Portfolio() {
               ["German", "B1"],
             ].map(([language, level]) => (
               <div key={language}>
-                {language}
-                <span>{level}</span>
+                {t(language)}
+                <span>{t(level)}</span>
               </div>
             ))}
           </div>
         </section>
         <section id="contact" className="contact-section container">
           <span className="eyebrow">
-            <span className="status-dot" /> YOUR NEXT AI ENGINEERING INTERN?
-          </span>
-          <h2>
-            Let’s build something
-            <br />
-            <span>that makes a difference.</span>
+            <span className="status-dot" />{" "}{t("YOUR NEXT AI ENGINEERING INTERN?")}</span>
+          <h2>{t("Let’s build something")}<br />
+            <span>{t("that makes a difference.")}</span>
           </h2>
-          <p>
-            I’m looking for a PFE internship in <strong>AI agents / NLP</strong>
-            <br />
-            starting <strong>January or February 2027.</strong> Let’s talk.
-          </p>
-          <a className="contact-email" href="mailto:aymen.ouerghi@esprit.tn">
-            aymen.ouerghi@esprit.tn
-            <ArrowUpRight size={25} />
+          <p>{t("I’m looking for a PFE internship in")}{" "}<strong>{t("AI agents / NLP")}</strong>
+            <br />{t("starting")}{" "}<strong>{t("January or February 2027.")}</strong>{" "}{t("Let’s talk.")}</p>
+          <a className="contact-email" href="mailto:aymen.ouerghi@esprit.tn">{t("aymen.ouerghi@esprit.tn")}<ArrowUpRight size={25} />
           </a>
           <div className="contact-socials">
             <External href="https://github.com/ymen200">
-              <Github size={17} />
-              GitHub
-              <ArrowUpRight size={13} />
+              <Github size={17} />{t("GitHub")}<ArrowUpRight size={13} />
             </External>
             <External href="https://linkedin.com/in/aymen-ouerghi-980bba246">
-              <Linkedin size={17} />
-              LinkedIn
-              <ArrowUpRight size={13} />
+              <Linkedin size={17} />{t("LinkedIn")}<ArrowUpRight size={13} />
             </External>
             <a href={cv.url} download="Aymen_Ouerghi_CV.pdf">
-              <Download size={17} />
-              Download CV
-            </a>
+              <Download size={17} />{t("Download CV")}</a>
           </div>
         </section>
       </main>
       <footer className="container site-footer">
-        <span>© 2026 Aymen Ouerghi</span>
-        <span className="footer-message">Thoughtfully engineered. Always learning.</span>
-        <a href="#home">
-          Back to top
-          <ArrowUpRight size={14} />
+        <span>{t("© 2026 Aymen Ouerghi")}</span>
+        <span className="footer-message">{t("Thoughtfully engineered. Always learning.")}</span>
+        <a href="#home">{t("Back to top")}<ArrowUpRight size={14} />
         </a>
       </footer>
     </div>

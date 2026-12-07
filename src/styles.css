@@ -2341,3 +2341,57 @@ h3 {
 .case-stack-tags {
   margin-top: 24px;
 }
+
+/* Language switch */
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.lang-switch a {
+  padding: 8px 10px;
+  color: var(--muted-foreground);
+  line-height: 1;
+}
+.lang-switch a:hover {
+  color: var(--foreground);
+}
+.lang-switch a[aria-current="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.lang-switch a:focus-visible {
+  outline-offset: -2px;
+}
+.header-inner .lang-switch {
+  margin-left: auto;
+  margin-right: 14px;
+}
+.header-inner .header-contact {
+  order: 3;
+}
+.header-inner .lang-switch {
+  order: 4;
+  margin-left: 14px;
+  margin-right: 0;
+}
+.header-inner .menu-toggle {
+  order: 5;
+}
+.nudge-topbar .lang-switch {
+  margin-left: auto;
+}
+@media (max-width: 767px) {
+  .header-inner .lang-switch {
+    margin-left: auto;
+    margin-right: 8px;
+  }
+  .nudge-topbar {
+    gap: 10px;
+  }
+}

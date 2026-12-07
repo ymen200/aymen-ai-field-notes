@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { useT } from "@/i18n";
+import { fr } from "@/i18n/fr/embedai";
 import { ArrowLeft, BrainCircuit, Expand, FlaskConical, Github, SearchCode, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -151,25 +154,28 @@ export const Route = createFileRoute("/embedai")({
 });
 
 function SectionTitle({ number, children }: { number: string; children: string }) {
+  const t = useT(fr);
   return (
     <div className="nudge-section-title">
-      <span>{number}</span>
+      <span>{t(number)}</span>
       <h2>{children}</h2>
     </div>
   );
 }
 
 function BulletList({ items }: { items: string[] }) {
+  const t = useT(fr);
   return (
     <ul className="finorix-steps case-bullets">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>{t(item)}</li>
       ))}
     </ul>
   );
 }
 
 function EmbedaiCaseStudy() {
+  const t = useT(fr);
   const [activeSection, setActiveSection] = useState("overview");
   const [zoomed, setZoomed] = useState<number | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -248,15 +254,13 @@ function EmbedaiCaseStudy() {
       <figure className="nudge-figure case-flow">
         <div className="case-flow-frame">
           <div className="case-flow-bar">
-            <span>{flow.title}</span>
-            <button type="button" onClick={() => setZoomed(index)} aria-label={`Zoom: ${flow.title}`}>
-              <Expand size={13} />
-              Click to zoom
-            </button>
+            <span>{t(flow.title)}</span>
+            <button type="button" onClick={() => setZoomed(index)} aria-label={`${t("Zoom")}: ${t(flow.title)}`}>
+              <Expand size={13} />{t("Click to zoom")}</button>
           </div>
-          <pre tabIndex={0}>{flow.diagram}</pre>
+          <pre tabIndex={0}>{t(flow.diagram)}</pre>
         </div>
-        <figcaption>{flow.caption}</figcaption>
+        <figcaption>{t(flow.caption)}</figcaption>
       </figure>
     );
   };
@@ -264,154 +268,128 @@ function EmbedaiCaseStudy() {
   return (
     <div className="nudge-page anesthesia-page mlops-page embedai-page" ref={pageRef}>
       <div className="nudge-topbar container">
-        <Link to="/" className="wordmark" aria-label="Aymen Ouerghi portfolio">
-          aymen<span>.</span>
-          <span className="wordmark-suffix"> / portfolio</span>
+        <Link to="/" className="wordmark" aria-label={t("Aymen Ouerghi portfolio")}>{t("aymen")}<span>.</span>
+          <span className="wordmark-suffix">{" "}{t("/ portfolio")}</span>
         </Link>
+        <LanguageSwitch />
         <Link to="/" className="button button-secondary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <header className="nudge-header container">
-        <span className="eyebrow">CASE STUDY</span>
-        <h1>{title}</h1>
-        <p className="nudge-role">Academic project · ESPRIT with ACTIA Group</p>
-        <p className="nudge-period">January – May 2025</p>
-        <div className="tags" aria-label="Project stack">
+        <span className="eyebrow">{t("CASE STUDY")}</span>
+        <h1>{t(title)}</h1>
+        <p className="nudge-role">{t("Academic project · ESPRIT with ACTIA Group")}</p>
+        <p className="nudge-period">{t("January – May 2025")}</p>
+        <div className="tags" aria-label={t("Project stack")}>
           {headerBadges.map((item) => (
-            <span key={item}>{item}</span>
+            <span key={item}>{t(item)}</span>
           ))}
         </div>
       </header>
       <div className="nudge-layout container">
         <aside className="nudge-side-nav">
-          <span className="eyebrow">ON THIS PAGE</span>
-          <nav aria-label="Case study sections">
+          <span className="eyebrow">{t("ON THIS PAGE")}</span>
+          <nav aria-label={t("Case study sections")}>
             {sections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
                 aria-current={activeSection === section.id ? "location" : undefined}
               >
-                {section.label}
+                {t(section.label)}
               </a>
             ))}
           </nav>
         </aside>
         <main>
           <section id="overview" className="nudge-section nudge-reveal">
-            <SectionTitle number="01">Overview</SectionTitle>
-            <p className="nudge-problem">{overview}</p>
+            <SectionTitle number="01">{t("Overview")}</SectionTitle>
+            <p className="nudge-problem">{t(overview)}</p>
           </section>
 
           <section id="architecture" className="nudge-section nudge-reveal">
-            <SectionTitle number="02">Architecture: 3 complementary building blocks</SectionTitle>
+            <SectionTitle number="02">{t("Architecture: 3 complementary building blocks")}</SectionTitle>
             {flowFigure(0)}
-            <h3 className="case-subtitle">Question each block answers</h3>
+            <h3 className="case-subtitle">{t("Question each block answers")}</h3>
             <div className="nudge-built-grid">
               {blocks.map((block) => (
                 <article className="nudge-built-card" key={block.title}>
                   <block.icon size={22} />
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
+                  <h3>{t(block.title)}</h3>
+                  <p>{t(block.text)}</p>
                 </article>
               ))}
             </div>
           </section>
 
           <section id="bug-detection" className="nudge-section nudge-reveal">
-            <SectionTitle number="03">AI bug detection (Bi-LSTM)</SectionTitle>
-            <p className="nudge-problem">
-              Binary classification of a C function: buggy (probably incorrect or vulnerable) or
-              clean (probably correct). The model answers “is there a bug?”, not “which kind of
-              error?”.
-            </p>
-            <h3 className="case-subtitle">Data and preprocessing</h3>
+            <SectionTitle number="03">{t("AI bug detection (Bi-LSTM)")}</SectionTitle>
+            <p className="nudge-problem">{t("Binary classification of a C function: buggy (probably incorrect or vulnerable) or clean (probably correct). The model answers “is there a bug?”, not “which kind of error?”.")}</p>
+            <h3 className="case-subtitle">{t("Data and preprocessing")}</h3>
             <BulletList items={dataPrep} />
-            <h3 className="case-subtitle">Model architecture</h3>
+            <h3 className="case-subtitle">{t("Model architecture")}</h3>
             {flowFigure(1)}
-            <h3 className="case-subtitle">Training and improvement</h3>
+            <h3 className="case-subtitle">{t("Training and improvement")}</h3>
             <BulletList items={training} />
-            <h3 className="case-subtitle">Integration</h3>
+            <h3 className="case-subtitle">{t("Integration")}</h3>
             <BulletList items={integration} />
           </section>
 
           <section id="static-analysis" className="nudge-section nudge-reveal">
-            <SectionTitle number="04">Static analysis: GCC, Clang, Clang-Tidy</SectionTitle>
-            <p className="nudge-problem">
-              In the web application, the user writes or uploads STM32 code. The backend analyzes it
-              with Clang and Clang-Tidy, while GCC remains the reference for the real STM32
-              toolchain (arm-none-eabi-gcc).
-            </p>
+            <SectionTitle number="04">{t("Static analysis: GCC, Clang, Clang-Tidy")}</SectionTitle>
+            <p className="nudge-problem">{t("In the web application, the user writes or uploads STM32 code. The backend analyzes it with Clang and Clang-Tidy, while GCC remains the reference for the real STM32 toolchain (arm-none-eabi-gcc).")}</p>
             <div className="case-table-wrap">
               <table className="case-table">
-                <caption>Analysis tools</caption>
+                <caption>{t("Analysis tools")}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Tool</th>
-                    <th scope="col">Role</th>
+                    <th scope="col">{t("Tool")}</th>
+                    <th scope="col">{t("Role")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {analysisTools.map((row) => (
                     <tr key={row[0]}>
-                      <td>{row[0]}</td>
-                      <td>{row[1]}</td>
+                      <td>{t(row[0])}</td>
+                      <td>{t(row[1])}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="nudge-problem">
-              The result is a structured diagnostic that feeds the interface, a PDF report, error
-              statistics and the analysis history:
-            </p>
+            <p className="nudge-problem">{t("The result is a structured diagnostic that feeds the interface, a PDF report, error statistics and the analysis history:")}</p>
             <figure className="nudge-figure case-flow">
               <div className="case-flow-frame">
                 <div className="case-flow-bar">
-                  <span>Structured diagnostic</span>
+                  <span>{t("Structured diagnostic")}</span>
                 </div>
-                <pre tabIndex={0}>{diagnostic}</pre>
+                <pre tabIndex={0}>{t(diagnostic)}</pre>
               </div>
             </figure>
-            <h3 className="case-subtitle">Complementarity with AI</h3>
-            <p className="nudge-problem">
-              Clang is deterministic and gives the exact error, but does not catch every logic bug;
-              the Bi-LSTM learns bug patterns and reacts fast, but remains probabilistic.
-            </p>
+            <h3 className="case-subtitle">{t("Complementarity with AI")}</h3>
+            <p className="nudge-problem">{t("Clang is deterministic and gives the exact error, but does not catch every logic bug; the Bi-LSTM learns bug patterns and reacts fast, but remains probabilistic.")}</p>
           </section>
 
           <section id="unit-testing" className="nudge-section nudge-reveal">
-            <SectionTitle number="05">Embedded unit testing: Unity and CMock</SectionTitle>
-            <p className="nudge-problem">
-              Testing every function on a real board is slow and costly. Tests therefore run on a PC
-              (host), with the hardware simulated.
-            </p>
+            <SectionTitle number="05">{t("Embedded unit testing: Unity and CMock")}</SectionTitle>
+            <p className="nudge-problem">{t("Testing every function on a real board is slow and costly. Tests therefore run on a PC (host), with the hardware simulated.")}</p>
             <ul className="finorix-steps case-bullets">
               {testing.map(([name, text]) => (
                 <li key={name}>
-                  <strong>{name}</strong>: {text}
+                  <strong>{t(name)}</strong>: {t(text)}
                 </li>
               ))}
-              <li>
-                Dataset of STM32 functions paired with their tests (columns: function code,
-                description, test function) for test generation.
-              </li>
+              <li>{t("Dataset of STM32 functions paired with their tests (columns: function code, description, test function) for test generation.")}</li>
             </ul>
-            <h3 className="case-subtitle">Example</h3>
-            <p className="nudge-problem">
-              Testing the GPIO interrupt callback. The test calls
-              HAL_GPIO_EXTI_Callback(GPIO_PIN_0) with the GPIO mocked, then checks that the button
-              state has toggled.
-            </p>
+            <h3 className="case-subtitle">{t("Example")}</h3>
+            <p className="nudge-problem">{t("Testing the GPIO interrupt callback. The test calls HAL_GPIO_EXTI_Callback(GPIO_PIN_0) with the GPIO mocked, then checks that the button state has toggled.")}</p>
           </section>
 
           <section id="stack" className="nudge-section nudge-reveal">
-            <SectionTitle number="06">Stack</SectionTitle>
+            <SectionTitle number="06">{t("Stack")}</SectionTitle>
             <div className="tags nudge-stack">
               {stack.map((item) => (
-                <span key={item}>{item}</span>
+                <span key={item}>{t(item)}</span>
               ))}
             </div>
             <a
@@ -420,22 +398,18 @@ function EmbedaiCaseStudy() {
               rel="noreferrer"
               className="button button-secondary case-repo-link"
             >
-              <Github size={16} />
-              View the project on GitHub
-            </a>
+              <Github size={16} />{t("View the project on GitHub")}</a>
           </section>
         </main>
       </div>
       <div className="nudge-bottom container">
         <Link to="/" className="button button-primary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <dialog
         ref={dialogRef}
         className="nudge-lightbox"
-        aria-label={zoomedFlow?.title ?? "Diagram"}
+        aria-label={t(zoomedFlow?.title) ?? t("Diagram")}
         onClose={() => setZoomed(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
@@ -446,7 +420,7 @@ function EmbedaiCaseStudy() {
             type="button"
             className="icon-button nudge-lightbox-close"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Close image"
+            aria-label={t("Close image")}
             autoFocus
           >
             <X size={20} />
@@ -454,9 +428,9 @@ function EmbedaiCaseStudy() {
           {zoomedFlow && (
             <>
               <pre className="case-flow-zoom" tabIndex={0}>
-                {zoomedFlow.diagram}
+                {t(zoomedFlow.diagram)}
               </pre>
-              <p>{zoomedFlow.caption}</p>
+              <p>{t(zoomedFlow.caption)}</p>
             </>
           )}
         </div>

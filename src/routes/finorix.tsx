@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { useT } from "@/i18n";
+import { fr } from "@/i18n/fr/finorix";
 import { ArrowLeft, Expand, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import pipeline from "@/assets/finorix-report-routing.png.asset.json";
@@ -100,15 +103,17 @@ export const Route = createFileRoute("/finorix")({
   ] }),
 });
 function SectionTitle({ number, children }: { number: string; children: string }) {
+  const t = useT(fr);
   return (
     <div className="nudge-section-title">
-      <span>{number}</span>
+      <span>{t(number)}</span>
       <h2>{children}</h2>
     </div>
   );
 }
 
 function FinorixCaseStudy() {
+  const t = useT(fr);
   const [activeSection, setActiveSection] = useState("the-problem");
   const [activeFigure, setActiveFigure] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -180,60 +185,61 @@ function FinorixCaseStudy() {
   return (
     <div className="nudge-page finorix-page" ref={pageRef}>
       <div className="nudge-topbar container">
-        <Link to="/" className="wordmark" aria-label="Aymen Ouerghi portfolio">aymen<span>.</span><span className="wordmark-suffix"> / portfolio</span></Link>
-        <Link to="/" className="button button-secondary"><ArrowLeft size={16} />Back to portfolio</Link>
+        <Link to="/" className="wordmark" aria-label={t("Aymen Ouerghi portfolio")}>{t("aymen")}<span>.</span><span className="wordmark-suffix">{" "}{t("/ portfolio")}</span></Link>
+        <LanguageSwitch />
+        <Link to="/" className="button button-secondary"><ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
       <header className="nudge-header container">
-        <span className="eyebrow">CASE STUDY</span>
-        <h1>Finorix, a natural-language chatbot for Oracle reports</h1>
-        <p className="nudge-role">AI and Web Development Intern</p>
-        <p className="nudge-period">August – September 2025 · BH Leasing, Tunis, Tunisia</p>
-        <div className="tags" aria-label="Project stack">{stack.map(item => <span key={item}>{item}</span>)}</div>
+        <span className="eyebrow">{t("CASE STUDY")}</span>
+        <h1>{t("Finorix, a natural-language chatbot for Oracle reports")}</h1>
+        <p className="nudge-role">{t("AI and Web Development Intern")}</p>
+        <p className="nudge-period">{t("August – September 2025 · BH Leasing, Tunis, Tunisia")}</p>
+        <div className="tags" aria-label={t("Project stack")}>{stack.map(item => <span key={item}>{t(item)}</span>)}</div>
       </header>
       <div className="nudge-layout container">
         <aside className="nudge-side-nav">
-          <span className="eyebrow">ON THIS PAGE</span>
-          <nav aria-label="Case study sections">{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={activeSection === section.id ? "location" : undefined}>{section.label}</a>)}</nav>
+          <span className="eyebrow">{t("ON THIS PAGE")}</span>
+          <nav aria-label={t("Case study sections")}>{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={activeSection === section.id ? "location" : undefined}>{t(section.label)}</a>)}</nav>
         </aside>
         <main>
           <section id="the-problem" className="nudge-section nudge-reveal">
-            <SectionTitle number="01">The problem</SectionTitle><p className="nudge-problem">{description}</p>
+            <SectionTitle number="01">{t("The problem")}</SectionTitle><p className="nudge-problem">{t(description)}</p>
           </section>
           <section id="what-i-built" className="nudge-section nudge-reveal">
-            <SectionTitle number="02">What I built</SectionTitle><p className="nudge-problem">{built}</p>
+            <SectionTitle number="02">{t("What I built")}</SectionTitle><p className="nudge-problem">{t(built)}</p>
           </section>
           <section id="how-it-works" className="nudge-section nudge-reveal">
-            <SectionTitle number="03">How it works</SectionTitle>
+            <SectionTitle number="03">{t("How it works")}</SectionTitle>
             <figure className="nudge-figure">
-              <button type="button" className="nudge-figure-button" onClick={() => setActiveFigure(true)} aria-label="Zoom: Finorix report routing pipeline">
-                <img className="nudge-diagram-preview finorix-diagram-preview" src={pipeline.url} alt="Finorix report routing pipeline: LDAP authentication, MiniLM embeddings, cosine similarity, validated Oracle SQL, Redis cache, and table with charts and exports" width={487} height={1920} loading="lazy" />
-                <span className="nudge-zoom-hint"><Expand size={14} />Click to zoom</span>
+              <button type="button" className="nudge-figure-button" onClick={() => setActiveFigure(true)} aria-label={t("Zoom: Finorix report routing pipeline")}>
+                <img className="nudge-diagram-preview finorix-diagram-preview" src={pipeline.url} alt={t("Finorix report routing pipeline: LDAP authentication, MiniLM embeddings, cosine similarity, validated Oracle SQL, Redis cache, and table with charts and exports")} width={487} height={1920} loading="lazy" />
+                <span className="nudge-zoom-hint"><Expand size={14} />{t("Click to zoom")}</span>
               </button>
-              <figcaption>{caption}</figcaption>
+              <figcaption>{t(caption)}</figcaption>
             </figure>
-            <ol className="finorix-steps">{steps.map(step => <li key={step}>{step}</li>)}</ol>
+            <ol className="finorix-steps">{steps.map(step => <li key={step}>{t(step)}</li>)}</ol>
           </section>
           <section id="technical-decisions" className="nudge-section nudge-reveal">
-            <SectionTitle number="04">Technical decisions</SectionTitle>
+            <SectionTitle number="04">{t("Technical decisions")}</SectionTitle>
             <div className="nudge-decisions-grid">{decisions.map((decision,index) => <article className="nudge-decision-card" key={decision.problem}>
               <span className="nudge-decision-number">{String(index + 1).padStart(2,"0")}</span>
-              <div><span className="nudge-decision-label">Problem</span><p>{decision.problem}</p></div>
-              <div><span className="nudge-decision-label">My choice</span><p>{decision.choice}</p></div>
-              <div><span className="nudge-decision-label">Why</span><p>{decision.why}</p></div>
+              <div><span className="nudge-decision-label">{t("Problem")}</span><p>{t(decision.problem)}</p></div>
+              <div><span className="nudge-decision-label">{t("My choice")}</span><p>{t(decision.choice)}</p></div>
+              <div><span className="nudge-decision-label">{t("Why")}</span><p>{t(decision.why)}</p></div>
             </article>)}</div>
-            <details className="nudge-sourcer-details"><summary>Why MiniLM (all-MiniLM-L6-v2) for Finorix</summary><div>{miniLMReasons.map(reason => <p className="nudge-problem" key={reason}>{reason}</p>)}</div></details>
-            <details className="nudge-sourcer-details"><summary>Why cosine similarity</summary><div>{cosineReasons.map(reason => <p className="nudge-problem" key={reason}>{reason}</p>)}</div></details>
+            <details className="nudge-sourcer-details"><summary>{t("Why MiniLM (all-MiniLM-L6-v2) for Finorix")}</summary><div>{miniLMReasons.map(reason => <p className="nudge-problem" key={reason}>{t(reason)}</p>)}</div></details>
+            <details className="nudge-sourcer-details"><summary>{t("Why cosine similarity")}</summary><div>{cosineReasons.map(reason => <p className="nudge-problem" key={reason}>{t(reason)}</p>)}</div></details>
           </section>
           <section id="stack" className="nudge-section nudge-reveal">
-            <SectionTitle number="05">Stack</SectionTitle><div className="tags nudge-stack">{stack.map(item => <span key={item}>{item}</span>)}</div>
+            <SectionTitle number="05">{t("Stack")}</SectionTitle><div className="tags nudge-stack">{stack.map(item => <span key={item}>{t(item)}</span>)}</div>
           </section>
         </main>
       </div>
-      <div className="nudge-bottom container"><Link to="/" className="button button-primary"><ArrowLeft size={16} />Back to portfolio</Link></div>
-      <dialog ref={dialogRef} className="nudge-lightbox" aria-label="Finorix report routing pipeline" onClose={() => setActiveFigure(false)} onClick={event => { if(event.target === event.currentTarget) dialogRef.current?.close(); }}>
+      <div className="nudge-bottom container"><Link to="/" className="button button-primary"><ArrowLeft size={16} />{t("Back to portfolio")}</Link></div>
+      <dialog ref={dialogRef} className="nudge-lightbox" aria-label={t("Finorix report routing pipeline")} onClose={() => setActiveFigure(false)} onClick={event => { if(event.target === event.currentTarget) dialogRef.current?.close(); }}>
         <div className="nudge-lightbox-content">
-          <button type="button" className="icon-button nudge-lightbox-close" onClick={() => dialogRef.current?.close()} aria-label="Close image" autoFocus><X size={20} /></button>
-          {activeFigure && <><img className="finorix-lightbox-image" src={pipeline.url} alt="Finorix report routing pipeline" width={487} height={1920} /><p>{caption}</p></>}
+          <button type="button" className="icon-button nudge-lightbox-close" onClick={() => dialogRef.current?.close()} aria-label={t("Close image")} autoFocus><X size={20} /></button>
+          {activeFigure && <><img className="finorix-lightbox-image" src={pipeline.url} alt={t("Finorix report routing pipeline")} width={487} height={1920} /><p>{t(caption)}</p></>}
         </div>
       </dialog>
     </div>

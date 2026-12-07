@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { useT } from "@/i18n";
+import { fr } from "@/i18n/fr/nudge";
 import { ArrowLeft, Expand, Quote, Search, Workflow, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -174,15 +177,17 @@ const sourcerFeatures = [
 ];
 
 function SectionTitle({ number, children }: { number: string; children: string }) {
+  const t = useT(fr);
   return (
     <div className="nudge-section-title">
-      <span>{number}</span>
+      <span>{t(number)}</span>
       <h2>{children}</h2>
     </div>
   );
 }
 
 function NudgeCaseStudy() {
+  const t = useT(fr);
   const [activeSection, setActiveSection] = useState("the-problem");
   const [activeFigure, setActiveFigure] = useState<FigureId | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -262,41 +267,37 @@ function NudgeCaseStudy() {
   return (
     <div className="nudge-page" ref={pageRef}>
       <div className="nudge-topbar container">
-        <Link to="/" className="wordmark" aria-label="Aymen Ouerghi portfolio">
-          aymen<span>.</span>
-          <span className="wordmark-suffix"> / portfolio</span>
+        <Link to="/" className="wordmark" aria-label={t("Aymen Ouerghi portfolio")}>{t("aymen")}<span>.</span>
+          <span className="wordmark-suffix">{" "}{t("/ portfolio")}</span>
         </Link>
+        <LanguageSwitch />
         <Link to="/" className="button button-secondary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
 
       <header className="nudge-header container">
-        <span className="eyebrow">CASE STUDY</span>
-        <h1>Nudge, an agentic B2B sales platform</h1>
-        <p className="nudge-role">AI Developer (Sourcer and Global Orchestrator)</p>
-        <p className="nudge-period">
-          February – August 2026 · Addvocate, Marsa, Tunisia (part-time)
-        </p>
-        <div className="tags" aria-label="Project stack">
+        <span className="eyebrow">{t("CASE STUDY")}</span>
+        <h1>{t("Nudge, an agentic B2B sales platform")}</h1>
+        <p className="nudge-role">{t("AI Developer (Sourcer and Global Orchestrator)")}</p>
+        <p className="nudge-period">{t("February – August 2026 · Addvocate, Marsa, Tunisia (part-time)")}</p>
+        <div className="tags" aria-label={t("Project stack")}>
           {stack.map((item) => (
-            <span key={item}>{item}</span>
+            <span key={item}>{t(item)}</span>
           ))}
         </div>
       </header>
 
       <div className="nudge-layout container">
         <aside className="nudge-side-nav">
-          <span className="eyebrow">ON THIS PAGE</span>
-          <nav aria-label="Case study sections">
+          <span className="eyebrow">{t("ON THIS PAGE")}</span>
+          <nav aria-label={t("Case study sections")}>
             {sections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
                 aria-current={activeSection === section.id ? "location" : undefined}
               >
-                {section.label}
+                {t(section.label)}
               </a>
             ))}
           </nav>
@@ -304,107 +305,89 @@ function NudgeCaseStudy() {
 
         <main>
           <section id="the-problem" className="nudge-section nudge-reveal">
-            <SectionTitle number="01">The problem</SectionTitle>
-            <p className="nudge-problem">{description}</p>
+            <SectionTitle number="01">{t("The problem")}</SectionTitle>
+            <p className="nudge-problem">{t(description)}</p>
           </section>
 
           <section id="my-scope" className="nudge-section nudge-reveal">
-            <SectionTitle number="02">My scope</SectionTitle>
+            <SectionTitle number="02">{t("My scope")}</SectionTitle>
             <figure className="nudge-figure">
               <button
                 type="button"
                 className="nudge-figure-button"
                 onClick={() => setActiveFigure("scope")}
-                aria-label={`Zoom: ${scopeCaption}`}
+                aria-label={`${t("Zoom")}: ${t(scopeCaption)}`}
               >
                 <img
                   className="nudge-diagram-preview"
                   src={architecture.url}
-                  alt="Global architecture of the AI Outbound platform: frontend, global orchestrator, qualifier engine, sourcer, outreach engine, data stores and external APIs"
+                  alt={t("Global architecture of the AI Outbound platform: frontend, global orchestrator, qualifier engine, sourcer, outreach engine, data stores and external APIs")}
                   width={1536}
                   height={1024}
                   loading="lazy"
                 />
                 <span className="nudge-zoom-hint">
-                  <Expand size={14} /> Click to zoom
-                </span>
+                  <Expand size={14} />{" "}{t("Click to zoom")}</span>
               </button>
-              <figcaption>{scopeCaption}</figcaption>
+              <figcaption>{t(scopeCaption)}</figcaption>
             </figure>
           </section>
 
           <section id="what-i-built" className="nudge-section nudge-reveal">
-            <SectionTitle number="03">What I built</SectionTitle>
+            <SectionTitle number="03">{t("What I built")}</SectionTitle>
             <div className="nudge-built-grid">
               <article className="nudge-built-card">
                 <Search size={22} />
-                <h3>Sourcer (Inject &amp; Collect)</h3>
-                <p>
-                  company discovery, web scraping, extraction, merging, personas, intent signals,
-                  Neo4j.
-                </p>
+                <h3>{t("Sourcer (Inject & Collect)")}</h3>
+                <p>{t("company discovery, web scraping, extraction, merging, personas, intent signals, Neo4j.")}</p>
               </article>
               <article className="nudge-built-card">
                 <Workflow size={22} />
-                <h3>Global Orchestrator</h3>
-                <p>
-                  campaign lifecycle, multi-agent coordination via MCP, state management, timeouts
-                  and retries, and an API consumed by the frontend.
-                </p>
+                <h3>{t("Global Orchestrator")}</h3>
+                <p>{t("campaign lifecycle, multi-agent coordination via MCP, state management, timeouts and retries, and an API consumed by the frontend.")}</p>
               </article>
             </div>
             <div className="nudge-sourcer-overview">
-              <span className="eyebrow">SOURCER · INJECT &amp; COLLECT</span>
-              <h3>Core Features</h3>
-              <p>
-                An intelligent company data collection and enrichment system that automatically
-                discovers, analyzes, and stores detailed organizational information from multiple
-                sources into a unified Neo4j database.
-              </p>
+              <span className="eyebrow">{t("SOURCER · INJECT & COLLECT")}</span>
+              <h3>{t("Core Features")}</h3>
+              <p>{t("An intelligent company data collection and enrichment system that automatically discovers, analyzes, and stores detailed organizational information from multiple sources into a unified Neo4j database.")}</p>
               <div className="nudge-sourcer-grid">
                 {sourcerFeatures.map((feature, index) => (
                   <article className="nudge-sourcer-card" key={feature.title}>
                     <span className="nudge-decision-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h4>{feature.title}</h4>
+                    <h4>{t(feature.title)}</h4>
                     <ul>
-                      {feature.items.map((item) => <li key={item}>{item}</li>)}
+                      {feature.items.map((item) => <li key={item}>{t(item)}</li>)}
                     </ul>
                   </article>
                 ))}
               </div>
               <details className="nudge-sourcer-details">
-                <summary>SmartScraperAI — extraction engine &amp; quality metrics</summary>
+                <summary>{t("SmartScraperAI — extraction engine & quality metrics")}</summary>
                 <div>
-                  <p>
-                    The <code>smart_scraper_ai.py</code> module is the intelligent data extraction
-                    engine of the system. It orchestrates AI-powered analysis of website content
-                    and financial data to extract structured company information with confidence scoring.
-                  </p>
-                  <h4>Dynamic Page Navigation</h4>
+                  <p>{t("The")}{" "}<code>smart_scraper_ai.py</code>{" "}{t("module is the intelligent data extraction engine of the system. It orchestrates AI-powered analysis of website content and financial data to extract structured company information with confidence scoring.")}</p>
+                  <h4>{t("Dynamic Page Navigation")}</h4>
                   <ul>
-                    <li>Smart Scrolling: Auto-scroll with lazy-loading detection</li>
-                    <li>Missing Field Targeting: AI-driven link selection to find incomplete data</li>
-                    <li>Recursive Navigation: Follows internal links to gather more information</li>
-                    <li>Seen URL Tracking: Prevents duplicate processing</li>
+                    <li>{t("Smart Scrolling: Auto-scroll with lazy-loading detection")}</li>
+                    <li>{t("Missing Field Targeting: AI-driven link selection to find incomplete data")}</li>
+                    <li>{t("Recursive Navigation: Follows internal links to gather more information")}</li>
+                    <li>{t("Seen URL Tracking: Prevents duplicate processing")}</li>
                   </ul>
-                  <h4>XAI (Explainable AI) Metrics Injection</h4>
-                  <p>
-                    Per-field <code>confidence</code>: Assigned by Gemini in [0.0, 1.0] based on
-                    extraction certainty (prompt rule; not a closed-form equation).
-                  </p>
+                  <h4>{t("XAI (Explainable AI) Metrics Injection")}</h4>
+                  <p>{t("Per-field")}{" "}<code>confidence</code>{t(": Assigned by Gemini in [0.0, 1.0] based on extraction certainty (prompt rule; not a closed-form equation).")}</p>
                   <ul>
-                    <li>Faithfulness Score: <code>1</code> if <code>source</code> is found in raw scraped text, else <code>0</code></li>
-                    <li>Calibration Error: <code>abs(confidence − SequenceMatcher(value, source).ratio())</code></li>
-                    <li>Evidence Density: <code>len(value) / len(source)</code></li>
+                    <li>{t("Faithfulness Score:")}{" "}<code>1</code>{" "}{t("if")}{" "}<code>source</code>{" "}{t("is found in raw scraped text, else")}{" "}<code>0</code></li>
+                    <li>{t("Calibration Error:")}{" "}<code>abs(confidence − SequenceMatcher(value, source).ratio())</code></li>
+                    <li>{t("Evidence Density:")}{" "}<code>len(value) / len(source)</code></li>
                   </ul>
-                  <h4>Final data_quality_score (in main_discovery.py after Apollo+AI merge)</h4>
+                  <h4>{t("Final data_quality_score (in main_discovery.py after Apollo+AI merge)")}</h4>
                   <pre>{`completeness = filled(name, domain, industry, country, technologies, linkedin_url) / 6
 synergy      = 1.0 if Apollo+AI else 0.5 if one source else 0.0
 final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
-                  <h4>Confidence-Scored Output</h4>
-                  <p>Every extracted field includes:</p>
+                  <h4>{t("Confidence-Scored Output")}</h4>
+                  <p>{t("Every extracted field includes:")}</p>
                   <pre>{`{
   "field_name": {
     "value": "extracted_data",
@@ -418,32 +401,31 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
           </section>
 
           <section id="detailed-flow" className="nudge-section nudge-reveal">
-            <SectionTitle number="04">Detailed flow</SectionTitle>
+            <SectionTitle number="04">{t("Detailed flow")}</SectionTitle>
             <figure className="nudge-figure">
               <button
                 type="button"
                 className="nudge-figure-button"
                 onClick={() => setActiveFigure("flow")}
-                aria-label={`Zoom: ${flowCaption}`}
+                aria-label={`${t("Zoom")}: ${t(flowCaption)}`}
               >
                 <img
                   className="nudge-diagram-preview"
                   src={detailedFlow.url}
-                  alt="Detailed flow sequence diagram"
+                  alt={t("Detailed flow sequence diagram")}
                   width={1399}
                   height={1065}
                   loading="lazy"
                 />
                 <span className="nudge-zoom-hint">
-                  <Expand size={14} /> Click to zoom
-                </span>
+                  <Expand size={14} />{" "}{t("Click to zoom")}</span>
               </button>
-              <figcaption>{flowCaption}</figcaption>
+              <figcaption>{t(flowCaption)}</figcaption>
             </figure>
           </section>
 
           <section id="technical-decisions" className="nudge-section nudge-reveal">
-            <SectionTitle number="05">Technical decisions</SectionTitle>
+            <SectionTitle number="05">{t("Technical decisions")}</SectionTitle>
             <div className="nudge-decisions-grid">
               {decisions.map((decision, index) => (
                 <article className="nudge-decision-card" key={decision.problem}>
@@ -451,16 +433,16 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <span className="nudge-decision-label">Problem</span>
-                    <p>{decision.problem}</p>
+                    <span className="nudge-decision-label">{t("Problem")}</span>
+                    <p>{t(decision.problem)}</p>
                   </div>
                   <div>
-                    <span className="nudge-decision-label">My choice</span>
-                    <p>{decision.choice}</p>
+                    <span className="nudge-decision-label">{t("My choice")}</span>
+                    <p>{t(decision.choice)}</p>
                   </div>
                   <div>
-                    <span className="nudge-decision-label">Why</span>
-                    <p>{decision.why}</p>
+                    <span className="nudge-decision-label">{t("Why")}</span>
+                    <p>{t(decision.why)}</p>
                   </div>
                 </article>
               ))}
@@ -468,18 +450,18 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
           </section>
 
           <section id="architecture" className="nudge-section nudge-reveal">
-            <SectionTitle number="06">Architecture in one sentence</SectionTitle>
+            <SectionTitle number="06">{t("Architecture in one sentence")}</SectionTitle>
             <blockquote className="nudge-quote">
               <Quote size={27} />
-              <p>LangGraph orchestrates inside the Sourcer; MCP orchestrates between modules.</p>
+              <p>{t("LangGraph orchestrates inside the Sourcer; MCP orchestrates between modules.")}</p>
             </blockquote>
           </section>
 
           <section id="stack" className="nudge-section nudge-reveal">
-            <SectionTitle number="07">Stack</SectionTitle>
+            <SectionTitle number="07">{t("Stack")}</SectionTitle>
             <div className="tags nudge-stack">
               {stack.map((item) => (
-                <span key={item}>{item}</span>
+                <span key={item}>{t(item)}</span>
               ))}
             </div>
           </section>
@@ -488,15 +470,13 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
 
       <div className="nudge-bottom container">
         <Link to="/" className="button button-primary">
-          <ArrowLeft size={16} />
-          Back to portfolio
-        </Link>
+          <ArrowLeft size={16} />{t("Back to portfolio")}</Link>
       </div>
 
       <dialog
         ref={dialogRef}
         className="nudge-lightbox"
-        aria-label={figure?.caption ?? "Diagram preview"}
+        aria-label={t(figure?.caption) ?? t("Diagram preview")}
         onClose={() => setActiveFigure(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
@@ -507,7 +487,7 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
             type="button"
             className="icon-button nudge-lightbox-close"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Close image"
+            aria-label={t("Close image")}
             autoFocus
           >
             <X size={20} />
@@ -516,7 +496,7 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
             <img
               className="nudge-lightbox-image"
               src={detailedFlow.url}
-              alt="Detailed flow sequence diagram"
+              alt={t("Detailed flow sequence diagram")}
               width={1399}
               height={1065}
             />
@@ -524,12 +504,12 @@ final_score  = completeness×0.5 + synergy×0.3 + ai_original_score×0.2`}</pre>
             <img
               className="nudge-lightbox-image"
               src={architecture.url}
-              alt="Global architecture of the AI Outbound platform: frontend, global orchestrator, qualifier engine, sourcer, outreach engine, data stores and external APIs"
+              alt={t("Global architecture of the AI Outbound platform: frontend, global orchestrator, qualifier engine, sourcer, outreach engine, data stores and external APIs")}
               width={1536}
               height={1024}
             />
           )}
-          {figure && <p>{figure.caption}</p>}
+          {figure && <p>{t(figure.caption)}</p>}
         </div>
       </dialog>
     </div>
