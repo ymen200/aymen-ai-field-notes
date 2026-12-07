@@ -2162,3 +2162,162 @@ h3 {
     padding-bottom: 55px;
   }
 }
+
+/* AnesthesiaGuard case study: text pipelines and tables */
+.case-subtitle {
+  margin: 38px 0 0;
+  font-size: 17px;
+}
+.anesthesia-page .nudge-section .nudge-problem + .nudge-problem {
+  margin-top: 16px;
+}
+.anesthesia-page .finorix-steps {
+  max-width: 790px;
+  margin-top: 14px;
+}
+.anesthesia-page .finorix-steps strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.anesthesia-page .finorix-steps + .nudge-problem {
+  margin-top: 22px;
+}
+.case-flow-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+.case-flow-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.case-flow-bar > span {
+  min-width: 0;
+}
+.case-flow-bar button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  cursor: pointer;
+  transition: border-color 180ms;
+}
+.case-flow-bar button:hover {
+  border-color: var(--primary-glow);
+}
+.case-flow-bar button:focus-visible {
+  outline: 2px solid var(--primary-glow);
+  outline-offset: 3px;
+}
+.case-flow-bar svg {
+  color: var(--primary-glow);
+}
+.case-flow pre,
+.case-flow-zoom {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  white-space: pre;
+}
+.case-flow pre {
+  padding: 20px 18px;
+  font-size: 11px;
+}
+.case-flow-zoom {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 14px;
+}
+.case-relation-grid .nudge-built-card {
+  min-height: 0;
+}
+.case-relation-grid .nudge-built-card p:first-of-type {
+  margin-top: 14px;
+}
+.case-relation-grid ol,
+.case-relation-grid ul {
+  margin: 12px 0;
+  padding-left: 20px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.case-relation-grid li::marker {
+  color: var(--primary-glow);
+}
+.case-table-wrap {
+  max-width: 790px;
+  margin-top: 22px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.case-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.case-table caption {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary-glow);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: left;
+  text-transform: uppercase;
+}
+.case-table th,
+.case-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+.case-table th {
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.case-table td {
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.case-table td:first-child {
+  color: var(--foreground);
+}
+@media (max-width: 760px) {
+  .case-flow pre {
+    font-size: 10px;
+  }
+  .case-flow-zoom {
+    padding: 14px;
+    font-size: 11px;
+  }
+}
+.finorix-steps,
+.case-relation-grid ol {
+  list-style: decimal;
+}
+.case-relation-grid ul {
+  list-style: disc;
+}

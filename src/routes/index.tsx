@@ -77,7 +77,7 @@ const projects = [
     nodes: ["Audio / OCR", "Context", "Protocol RAG"],
     url: "https://github.com/ymen200/AnesthesiaGuard",
     result: "~13% WER on Tunisian dialect",
-    caseStudy: undefined,
+    caseStudy: "/anesthesia" as const,
   },
   {
     name: "EmbedAI",
@@ -388,8 +388,8 @@ function Portfolio() {
                   {project.caseStudy && (
                     <Link to={project.caseStudy} className="project-link project-case-study">
                       <BookOpen size={15} />
-                      {project.caseStudy === "/finorix" ? "View the case study →" : "Read the case study"}
-                      {project.caseStudy !== "/finorix" && <ArrowRight size={16} />}
+                      {project.caseStudy === NUDGE_CASE_STUDY ? "Read the case study" : "View the case study →"}
+                      {project.caseStudy === NUDGE_CASE_STUDY && <ArrowRight size={16} />}
                     </Link>
                   )}
                 </div>

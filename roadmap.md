@@ -11,5 +11,6 @@
 - [x] Check the expanded Sourcer section and disclosures on desktop and mobile.
 - [x] Add /finorix using the supplied brief, pipeline, and model-selection explanations.
 - [x] Add the Finorix project card and link it and BH Leasing experience to the case study.
-- [ ] Verify Finorix desktop/mobile layout, image lightbox, and both homepage links.
-- [ ] Add “Known limits and next steps” after Aymen supplies its exact text.
+- [x] Verify Finorix desktop/mobile layout, image lightbox, and both homepage links.
+- [x] Add /anesthesia (AnesthesiaGuard) with the supplied brief, README pipelines, and OCR ↔ RAG tables; link it from the homepage card.
+- [ ] Replace the two "How it works" text pipelines with Aymen's diagram images once he uploads them.

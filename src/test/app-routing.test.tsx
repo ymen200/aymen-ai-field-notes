@@ -27,4 +27,9 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/finorix").at(-1)?.routeId).toBe("/finorix");
   });
+  it("matches the AnesthesiaGuard case study at /anesthesia", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/anesthesia").at(-1)?.routeId).toBe("/anesthesia");
+  });
 });

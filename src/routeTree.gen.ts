@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnesthesiaRouteImport } from './routes/anesthesia'
 import { Route as FinorixRouteImport } from './routes/finorix'
 import { Route as NudgeRouteImport } from './routes/nudge'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnesthesiaRoute = AnesthesiaRouteImport.update({
+  id: '/anesthesia',
+  path: '/anesthesia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FinorixRoute = FinorixRouteImport.update({
@@ -31,30 +37,34 @@ const NudgeRoute = NudgeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anesthesia': typeof AnesthesiaRoute
   '/finorix': typeof FinorixRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anesthesia': typeof AnesthesiaRoute
   '/finorix': typeof FinorixRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anesthesia': typeof AnesthesiaRoute
   '/finorix': typeof FinorixRoute
   '/nudge': typeof NudgeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/finorix' | '/nudge'
+  fullPaths: '/' | '/anesthesia' | '/finorix' | '/nudge'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/finorix' | '/nudge'
-  id: '__root__' | '/' | '/finorix' | '/nudge'
+  to: '/' | '/anesthesia' | '/finorix' | '/nudge'
+  id: '__root__' | '/' | '/anesthesia' | '/finorix' | '/nudge'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnesthesiaRoute: typeof AnesthesiaRoute
   FinorixRoute: typeof FinorixRoute
   NudgeRoute: typeof NudgeRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anesthesia': {
+      id: '/anesthesia'
+      path: '/anesthesia'
+      fullPath: '/anesthesia'
+      preLoaderRoute: typeof AnesthesiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/finorix': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnesthesiaRoute: AnesthesiaRoute,
   FinorixRoute: FinorixRoute,
   NudgeRoute: NudgeRoute,
 }
