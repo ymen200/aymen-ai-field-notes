@@ -2,6 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, AudioLines, BookOpen, Camera, Expand, Server, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import ocrPipeline from "@/assets/anesthesia-ocr-pipeline.png.asset.json";
+import ragIndexing from "@/assets/anesthesia-rag-indexing.png.asset.json";
+import ragQuery from "@/assets/anesthesia-rag-query.png.asset.json";
+import tnasrPipeline from "@/assets/anesthesia-tnasr-pipeline.png.asset.json";
+
 const title = "AnesthesiaGuard, AI for pre-anesthesia consultations";
 
 const problem =
@@ -42,7 +47,8 @@ const built = [
   },
 ];
 
-type Flow = { id: string; title: string; caption?: string; diagram: string };
+type FlowImage = { url: string; width: number; height: number; alt: string };
+type Flow = { id: string; title: string; caption?: string; diagram?: string; image?: FlowImage };
 
 const speechFlow: Flow = {
   id: "speech",
@@ -77,149 +83,45 @@ const ocrRagFlow: Flow = {
 const tnasrFlow: Flow = {
   id: "tnasr",
   title: "TnASR pipeline (Tunisian Whisper)",
-  diagram: `TunSwitchTO dataset (~2240 wav + CSV)
-        │
-        ▼
-[1] Data understanding
-    • Install librosa, pandas, 7zip → unzip TunSwitchTO.zip
-    • Explore the CSV files: ID, wav, wrd (transcription), duration
-    • Problem: CSV paths (11_15:19_...) ≠ real files (11_15_19_...)
-        │
-        ▼
-[2] Cleaning (Pandas)
-    • Replace ":" with "_"
-    • Remove the "audio_files/" prefix → wav_normalized column
-    • Clean CSV files: train 2128 / dev 67 / test 344
-    • Check that every audio file exists
-        │
-        ▼
-[3] Data exploration (NumPy)
-    • Duration histograms, transcription length (~8 words)
-    • Listening to examples, duration ↔ number of tokens correlation
-        │
-        ▼
-[4] Dataset preparation
-    • Dataset.from_pandas(...) → Hugging Face Dataset
-    • torchaudio: loading + resampling to 16 kHz
-    • Audio → log-Mel spectrogram (input_features, tensor)
-    • Text → tokens (labels)
-    • CustomDataCollator (padding)
-        │
-        ▼
-[5] Fine-tuning (PyTorch)
-    • openai/whisper-small, language="ar", task="transcribe"
-    • ~10 epochs, batch 8, lr 1e-4, fp16, GPU
-    • Saved as: whisper_finetuned_ar/
-        │
-        ▼
-[6] Evaluation on the test set
-    • WER ≈ 13.08 %   •   CER ≈ 15.65 %
-        │
-        ▼
-[7] Tests + anti-repetition
-    • Problem: Whisper sometimes loops on a word
-    • Solution: limit max_new_tokens ≈ duration × ~6.4 × margin
-        │
-        ▼
-[8] XAI (explainability)
-    • Per-token confidence
-    • Occlusion of audio segments: which parts matter?
-        │
-        ▼
-[9] LLM summary
-    • Transcription → Llama 3.1 (TokenFactory) → summary in Tunisian dialect`,
+  image: {
+    url: tnasrPipeline.url,
+    width: 1085,
+    height: 1920,
+    alt: "TnASR pipeline diagram: TunSwitchTO dataset, data, cleaning, data exploration, dataset preparation, Whisper-small fine-tuning, evaluation on the test set, anti-repetition tests, XAI, and LLM summary",
+  },
 };
 
 const ocrFlow: Flow = {
   id: "ocr",
   title: "OCR pipeline (/ocr/scan)",
-  diagram: `Photo of the medication box
-        │
-        ▼
-[1] Reception: file.read() → bytes
-        │
-        ▼
-[2] NumPy + OpenCV
-    • np.frombuffer(bytes, np.uint8)
-    • cv2.imdecode(..., cv2.IMREAD_COLOR) → BGR image
-    (OpenCV only decodes: no blur / contrast / crop)
-        │
-        ▼
-[3] EasyOCR (FR + EN, GPU if CUDA is available)
-    • reader.readtext(img) → detected text
-    • Everything in uppercase → full_ocr
-        │
-        ▼
-[4] Word filtering
-    • Regex: words of 3 to 15 uppercase letters (FLUDEX, BISOPROLOL…)
-        │
-        ▼
-[5] Matching against the CSV (Pandas): voting system
-    • Exact (OCR word = normalized drug_name) → +100
-    • Fuzzy (rapidfuzz, score ≥ 80)           → +15 × score/100
-      (e.g. FLUDEXLP → FLUDEX)
-    • The medication with the most votes wins
-        │
-        ▼
-[6] Sub-category (Pandas)
-    • df_drugs[df_drugs['drug_name'] == winner] → sub_category
-        │
-        ▼
-[7] JSON response
-    { "drugName": "FLUDEX", "subCategory": "Diurétiques", "confidence": 0.87 }`,
+  image: {
+    url: ocrPipeline.url,
+    width: 685,
+    height: 1920,
+    alt: "OCR pipeline diagram: photo of the medication box, reception, NumPy and OpenCV decoding, EasyOCR, word filtering, matching against the CSV with a voting system, sub-category lookup, and JSON response",
+  },
 };
 
 const ragIndexFlow: Flow = {
   id: "rag-index",
   title: "RAG pipeline (/rag/protocol): A. At startup (indexing)",
-  diagram: `data_anesthesie.json
-        │
-        ▼
-Each entry → text
- "PROTOCOL FOR: BETA-BLOCKERS. ... D-2: KEEP. D-1: KEEP. D0: KEEP..."
-        │
-        ▼
-SentenceTransformer (paraphrase-multilingual-MiniLM-L12-v2, PyTorch)
- → embeddings (vectors)
-        │
-        ▼
-FAISS IndexFlatL2 (in-memory index)
-        │
-        ▼
-Reranker ready: BAAI/bge-reranker-base (CrossEncoder)`,
+  image: {
+    url: ragIndexing.url,
+    width: 427,
+    height: 1920,
+    alt: "RAG indexing diagram: data_anesthesie.json, each entry turned into text, SentenceTransformer embeddings, FAISS IndexFlatL2 in-memory index, and BAAI/bge-reranker-base CrossEncoder ready",
+  },
 };
 
 const ragQueryFlow: Flow = {
   id: "rag-query",
   title: "RAG pipeline (/rag/protocol): B. For each question",
-  diagram: `Question (from the OCR via the front-end, or free text via the chatbot)
-        │
-        ▼
-Choice of the retrieval strategy:
-
- A. ASA / score / diabetes / obesity question
-    → all the ASA definitions are forced into the context
-
- B. Medication name detected (priority)
-    → fuzzy match of the name vs "PROTOCOL FOR: ..."
-    → score > 85 → exact document (no embedding)
-
- C. Otherwise: classic RAG
-    1. Embedding of the question (SentenceTransformer)
-    2. FAISS top 5 (L2 similarity)
-    3. CrossEncoder rerank → best document
-        │
-        ▼
-The selected document = the only context sent to the LLM
-        │
-        ▼
-Mistral 7B (local GGUF, ctransformers)
- • Strict prompt: answer in French, say clearly STOP or KEEP
-        │
-        ▼
-Post-processing
- • "STOP" in the answer → riskLevel: High
- • Otherwise → riskLevel: Low`,
+  image: {
+    url: ragQuery.url,
+    width: 751,
+    height: 1920,
+    alt: "RAG query diagram: question from the OCR or the chatbot, choice of the retrieval strategy (ASA question, medication name detected, otherwise RAG), selected document as the only context, Mistral 7B, and post-processing into riskLevel High or Low",
+  },
 };
 
 const flows = [speechFlow, ocrRagFlow, tnasrFlow, ocrFlow, ragIndexFlow, ragQueryFlow];
@@ -253,7 +155,10 @@ const speechSteps: [string, string][] = [
     "Explainability (XAI).",
     "Per-token confidence shows whether the model is sure of each word. Segment occlusion masks parts of the audio to see which parts really influence the prediction.",
   ],
-  ["Summary.", "After transcription, a Llama model summarizes the consultation in Tunisian dialect."],
+  [
+    "Summary.",
+    "After transcription, a Llama model summarizes the consultation in Tunisian dialect.",
+  ],
 ];
 
 const ocrSteps: [string, string][] = [
@@ -308,7 +213,8 @@ const whoDoesWhat = [
 const decisions = [
   {
     problem: "generic speech models are weak on Tunisian dialect.",
-    choice: "fine-tune Whisper-small on the TunSwitchTO corpus, with the language forced to Arabic.",
+    choice:
+      "fine-tune Whisper-small on the TunSwitchTO corpus, with the language forced to Arabic.",
     why: "adapts the model to the target dialect; measured with WER and CER on a held-out test set.",
   },
   {
@@ -448,16 +354,44 @@ function SectionTitle({ number, children }: { number: string; children: string }
 function FlowFigure({ flow, onZoom }: { flow: Flow; onZoom: (id: string) => void }) {
   return (
     <figure className="nudge-figure case-flow">
-      <div className="case-flow-frame">
-        <div className="case-flow-bar">
-          <span>{flow.title}</span>
-          <button type="button" onClick={() => onZoom(flow.id)} aria-label={`Zoom: ${flow.title}`}>
-            <Expand size={13} />
-            Click to zoom
+      {flow.image ? (
+        <>
+          <span className="case-flow-image-title">{flow.title}</span>
+          <button
+            type="button"
+            className="nudge-figure-button"
+            onClick={() => onZoom(flow.id)}
+            aria-label={`Zoom: ${flow.title}`}
+          >
+            <img
+              className="nudge-diagram-preview case-flow-image"
+              src={flow.image.url}
+              alt={flow.image.alt}
+              width={flow.image.width}
+              height={flow.image.height}
+              loading="lazy"
+            />
+            <span className="nudge-zoom-hint">
+              <Expand size={14} /> Click to zoom
+            </span>
           </button>
+        </>
+      ) : (
+        <div className="case-flow-frame">
+          <div className="case-flow-bar">
+            <span>{flow.title}</span>
+            <button
+              type="button"
+              onClick={() => onZoom(flow.id)}
+              aria-label={`Zoom: ${flow.title}`}
+            >
+              <Expand size={13} />
+              Click to zoom
+            </button>
+          </div>
+          <pre tabIndex={0}>{flow.diagram}</pre>
         </div>
-        <pre tabIndex={0}>{flow.diagram}</pre>
-      </div>
+      )}
       {flow.caption && <figcaption>{flow.caption}</figcaption>}
     </figure>
   );
@@ -850,9 +784,20 @@ function AnesthesiaCaseStudy() {
           </button>
           {activeFlow && (
             <>
-              <pre className="case-flow-zoom" tabIndex={0}>
-                {activeFlow.diagram}
-              </pre>
+              {activeFlow.image ? (
+                <img
+                  className="case-flow-zoom-image"
+                  src={activeFlow.image.url}
+                  alt={activeFlow.image.alt}
+                  width={activeFlow.image.width}
+                  height={activeFlow.image.height}
+                  style={{ maxWidth: activeFlow.image.width }}
+                />
+              ) : (
+                <pre className="case-flow-zoom" tabIndex={0}>
+                  {activeFlow.diagram}
+                </pre>
+              )}
               <p>{activeFlow.caption ?? activeFlow.title}</p>
             </>
           )}

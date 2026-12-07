@@ -13,4 +13,4 @@
 - [x] Add the Finorix project card and link it and BH Leasing experience to the case study.
 - [x] Verify Finorix desktop/mobile layout, image lightbox, and both homepage links.
 - [x] Add /anesthesia (AnesthesiaGuard) with the supplied brief, README pipelines, and OCR ↔ RAG tables; link it from the homepage card.
-- [ ] Replace the two "How it works" text pipelines with Aymen's diagram images once he uploads them.
+- [x] Replace the TnASR, OCR, RAG indexing and RAG query text pipelines on /anesthesia with Aymen's diagram images.
