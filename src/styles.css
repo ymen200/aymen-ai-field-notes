@@ -2321,20 +2321,3 @@ h3 {
 .case-relation-grid ul {
   list-style: disc;
 }
-.case-flow-image-title {
-  display: block;
-  margin-bottom: 11px;
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-.nudge-diagram-preview.case-flow-image {
-  height: clamp(500px, 75vw, 900px);
-}
-.case-flow-zoom-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-  background: var(--foreground);
-}
